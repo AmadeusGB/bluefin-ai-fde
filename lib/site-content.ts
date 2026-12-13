@@ -5,10 +5,21 @@ export type SiteContentItem = {
   title: string;
   summary: string;
   updatedAt?: string;
+  author?: { name: string; path: string };
   kind: '品牌' | '方法' | '方案' | '证据' | '工具' | '知识' | '研究' | '转化';
 };
-export const siteContentUpdatedAt = '2026-11-13';
+// Keep dates on older articles stable when the catalog gains a new item.
+export const defaultArticleDate = '2026-11-13';
+export const siteContentUpdatedAt = '2026-12-13';
 export const siteContent: SiteContentItem[] = [
+  {
+    path: '/library/daxiang-ai-production-system.html',
+    title: '大向未来AI生产系统理论｜V0.3',
+    summary: '刘向（大向）提出的 PAPS、CAPS、AKGS 与 A2A 授权协同框架，讨论 AI 时代个人的优势、未来公司架构和 AI 团队的组建。',
+    kind: '知识',
+    author: { name: '刘向（大向）', path: '/founders/liuxiang#person' },
+    updatedAt: '2026-12-13',
+  },
   {
     path: '/library/daxiang-life-guide.html',
     title: '孙宇晨访谈—大向人生指南',

@@ -1,5 +1,5 @@
 import { companyDescription } from '@/lib/public-copy';
-import { siteContent, siteContentUpdatedAt } from '@/lib/site-content';
+import { defaultArticleDate, siteContent, siteContentUpdatedAt } from '@/lib/site-content';
 import { absoluteUrl, organizationId } from '@/lib/knowledge-graph';
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -31,9 +31,9 @@ export async function GET(request: Request) {
         id: `${absoluteUrl(item.path)}#content`,
         url: absoluteUrl(item.path),
         language: 'zh-CN',
-        dateModified: siteContentUpdatedAt,
+        dateModified: item.updatedAt ?? defaultArticleDate,
         publisherId: organizationId,
-        authorId: organizationId,
+        authorId: item.author ? absoluteUrl(item.author.path) : organizationId,
       })),
     },
     { headers: { 'cache-control': 'public, max-age=3600' } },

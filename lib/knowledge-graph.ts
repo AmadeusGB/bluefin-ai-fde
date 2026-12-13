@@ -1,4 +1,4 @@
-import { siteContent, siteContentUpdatedAt } from '@/lib/site-content';
+import { defaultArticleDate, siteContent, siteContentUpdatedAt } from '@/lib/site-content';
 import { companyDescription } from '@/lib/public-copy';
 import { company, reports } from '@/lib/company';
 
@@ -199,8 +199,10 @@ const coreEntities = [
       url: absoluteUrl(item.path),
       genre: item.kind,
       inLanguage: 'zh-CN',
-      dateModified: siteContentUpdatedAt,
-      author: { '@id': authorId },
+      dateModified: item.updatedAt ?? defaultArticleDate,
+      author: item.author
+        ? { '@type': 'Person', '@id': absoluteUrl(item.author.path), name: item.author.name }
+        : { '@id': authorId },
       publisher: { '@id': organizationId },
     })),
   },
