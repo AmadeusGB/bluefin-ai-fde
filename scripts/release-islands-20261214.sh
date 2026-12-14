@@ -17,7 +17,10 @@ git diff --quiet HEAD "$target" -- package-lock.json compose.yaml Dockerfile scr
 # Check the effective origin as well as the persistent volume. Do not print secrets.
 unset SITE_URL SITE_ADDRESS
 grep -Eq '^SITE_URL=https://lqy-ai\.com/?[[:space:]]*$' .env || stop 'unexpected origin'
-docker compose config --environment | grep -Ex 'SITE_URL=https://lqy-ai\.com/?' >/dev/null || stop 'wrong build origin'
+docker compose config | awk '
+  $1=="SITE_URL:" { n++; if ($2 !~ /^https:\/\/lqy-ai\.com\/?$/) bad=1 }
+  END {exit (n<1 || bad)}
+' || stop 'wrong build origin'
 web=bluefin-ai-fde-web
 [[ $(docker compose ps -q web) == "$(docker inspect "$web" -f '{{.Id}}')" ]] || stop 'unexpected web container'
 [[ $(docker inspect "$web" -f '{{range .Mounts}}{{if eq .Destination "/app/data"}}{{.Name}}{{end}}{{end}}') == bluefin-ai-fde-data ]] || stop 'unexpected volume'
@@ -51,7 +54,10 @@ code=0
 bash scripts/deploy-aliyun.sh >"$dir/deploy.log" 2>&1 || code=$?
 echo "Deploy script exit $code"
 backup=$(grep -oE 'backups/bluefin-db-[0-9]{8}-[0-9]{6}\.tar\.gz' "$dir/deploy.log" | tail -1 || true)
-[[ -n "$backup" && -s "$backup" ]] || stop 'missing backup or build failed; check deploy.log'
+if [[ -z "$backup" ]]; then
+  grep -Ei 'error:|failed to solve|permission denied|insufficient|out of memory|no space left' "$dir/deploy.log" | tail -3 | cut -c1-160 || true
+  stop 'missing backup or build failed; check deploy.log'
+fi
 echo "Database snapshot: $backup"
 ready=false
 for attempt in {1..20}; do
@@ -63,7 +69,11 @@ for attempt in {1..20}; do
   sleep 3
 done
 "$ready" || stop 'health or homepage failed; check deploy.log and saved rollback image'
-tar -tzf "$backup" | grep -E '(^|/)bluefin\.db$' >/dev/null || stop 'backup integrity check failed'
+# The production backup directory is root-only. Read just this archive
+# through the same local Docker image used to create it, without extracting.
+docker run --rm --network none --read-only \
+  --mount "type=bind,src=$PWD/$backup,dst=/snapshot.tar.gz,readonly" \
+  caddy:2-alpine tar -tzf /snapshot.tar.gz | grep -E '(^|/)bluefin\.db$' >/dev/null || stop 'backup integrity check failed'
 count_members >"$dir/members-after"
 (( $(cat "$dir/members-after") >= $(cat "$dir/members-before") )) || stop 'member count decreased'
 echo 'Member count check passed'
