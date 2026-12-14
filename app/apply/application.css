@@ -1,0 +1,250 @@
+/* finesse · register=product · A=midnight+ice-blue · C=consultation form */
+.bf-application {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.4fr);
+  gap: clamp(32px, 5vw, 74px);
+  padding-top: clamp(28px, 4vw, 56px);
+  align-items: start;
+  color: #f2f7ff;
+  line-height: 1.76;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.bf-application .apply-guide > p:first-of-type {
+  color: var(--bf-accent);
+  font-size: 16px;
+  letter-spacing: 0.07em;
+  font-weight: 580;
+}
+.bf-application .apply-guide h1 {
+  margin-block: 14px 22px;
+  font-size: clamp(35px, 3.45vw, 50px);
+  line-height: 1.32;
+  font-weight: 660;
+  text-wrap: balance;
+}
+.bf-application .apply-guide p {
+  color: var(--bf-muted);
+  margin-bottom: 12px;
+}
+.bf-application .apply-guide > div:not(.ocean-scene) {
+  border-block: 1px solid var(--bf-line);
+  padding-block: 24px 16px;
+  margin: 25px 0 12px;
+}
+.bf-application h2,
+.bf-application legend {
+  margin-bottom: 15px;
+  color: #f2f7ff;
+  font-weight: 640;
+  font-size: clamp(22px, 1.7vw, 26px);
+  line-height: 1.4;
+}
+.bf-application a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--bf-accent);
+}
+.bf-application .apply-panel {
+  min-width: 0;
+  padding: clamp(22px, 3vw, 40px);
+  background: linear-gradient(145deg, #112136, #0c1524 64%);
+  border: 1px solid #a1c9ff36;
+  border-radius: 26px;
+  color-scheme: dark;
+}
+.bf-application .apply-required {
+  color: #d6e8f9;
+  font-size: 16px;
+}
+.bf-application .apply-score {
+  color: var(--bf-accent);
+  margin-top: 10px;
+}
+.bf-application fieldset {
+  margin-top: 30px;
+  min-width: 0;
+}
+.bf-application fieldset + fieldset,
+.bf-application .apply-notice {
+  border-top: 1px solid var(--bf-line);
+  padding-top: 24px;
+}
+.bf-application fieldset + fieldset legend {
+  float: left;
+  width: 100%;
+}
+.bf-application .apply-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  clear: both;
+  gap: 21px 18px;
+}
+.bf-application .apply-wide {
+  grid-column: 1 / -1;
+}
+.bf-application .apply-fields label {
+  display: block;
+  font-weight: 570;
+  margin-bottom: 7px;
+  font-size: 16px;
+}
+.bf-application :is(.apply-fields input, textarea, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 11px 13px;
+  background: #080f1d;
+  border: 1px solid #50647f;
+  color: #eef6ff;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.bf-application select {
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.bf-application input::placeholder,
+.bf-application select:invalid {
+  color: #a8b8ce;
+  opacity: 1;
+}
+.bf-application select option {
+  color: #f2f7ff;
+}
+.bf-application textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+.bf-application :is(input, textarea, select):user-invalid {
+  border-color: #ff9c9c;
+}
+.bf-application :is(input, textarea, select, button, a):focus-visible {
+  outline: 2px solid #8ad6ff;
+  outline-offset: 3px;
+}
+.bf-application
+  :is(.apply-hint, .apply-count, .apply-notice p, .apply-actions p) {
+  color: var(--bf-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.bf-application .apply-hint {
+  margin: 0 0 10px;
+}
+.bf-application .apply-count {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.bf-application .apply-notice {
+  margin: 28px 0 20px;
+}
+.bf-application .apply-consent {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  min-height: 50px;
+  cursor: pointer;
+}
+.bf-application .apply-consent input {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  accent-color: #8ad6ff;
+  cursor: pointer;
+}
+.bf-application .apply-consent a {
+  display: inline;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.bf-application .apply-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.bf-application .apply-actions button {
+  min-height: 54px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row-reverse;
+  gap: 9px;
+  color: #08182e;
+  font-weight: 640;
+  padding: 10px 24px;
+  background: #8ad6ff;
+  border-radius: 99px;
+  cursor: pointer;
+}
+.bf-application .apply-actions button:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+.bf-application .apply-error {
+  color: #ffd1d1;
+  background: #fc777711;
+  border: 1px solid #e8868666;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  scroll-margin: 32px;
+}
+.bf-application .apply-receipt {
+  scroll-margin: 32px;
+}
+.bf-application .apply-receipt > svg {
+  color: var(--bf-accent);
+  margin-bottom: 20px;
+}
+.bf-application .apply-receipt p {
+  color: var(--bf-muted);
+  margin-bottom: 14px;
+}
+@media (hover: hover) {
+  .bf-application a:hover {
+    color: white;
+  }
+  .bf-application .apply-actions button:enabled:hover {
+    background: #b6e6ff;
+  }
+}
+@media (max-width: 1100px) {
+  .bf-application {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    max-width: 780px;
+    margin: auto;
+  }
+  .bf-application .apply-guide > div:not(.ocean-scene) {
+    padding-block: 16px 6px;
+    margin: 18px 0 4px;
+  }
+}
+@media (max-width: 700px) {
+  .bf-application {
+    font-size: 16px;
+    gap: 14px;
+  }
+  .bf-application .apply-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  .bf-application .apply-panel {
+    padding: 22px 17px;
+    border-radius: 20px;
+  }
+  .bf-application .apply-actions button {
+    width: 100%;
+  }
+}

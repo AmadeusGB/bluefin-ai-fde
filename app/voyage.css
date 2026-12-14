@@ -1,0 +1,1173 @@
+/* finesse · brand · midnight archipelago · sculptural wayfinding and an inset reading deck */
+.isle-hud {
+  display: none;
+}
+[data-voyage][data-starting] .isle-hud {
+  display: block;
+  visibility: hidden;
+  pointer-events: none;
+}
+[data-voyage][data-scene] .isle-hud {
+  display: block;
+}
+[data-voyage][data-scene] {
+  min-height: 100dvh;
+  --rail: 39%;
+  --rim: clamp(18px, 2.7vw, 56px);
+  --hbar: 84px;
+}
+html:has([data-voyage][data-scene]) {
+  overflow: hidden;
+}
+.isle-hud,
+.isle-sea,
+.isle-glass,
+.isle-pins {
+  position: fixed;
+  inset: 0;
+}
+.isle-hud {
+  z-index: 0;
+  color: #ecf9ff;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 550;
+  --halo: 0 7px 26px #000e2973, inset 0 1px 0 #f1ffff16;
+  --stroke: 1px solid #bddfff47;
+  --ink: #061931e8;
+}
+.isle-hud :is(a, button),
+.isle-restart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  min-height: 44px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition:
+    color 0.18s,
+    background 0.18s,
+    box-shadow 0.18s,
+    border-color 0.18s;
+}
+.isle-hud [hidden] {
+  display: none !important;
+}
+.isle-hud :is(button, a):focus-visible,
+.isle-restart:focus-visible {
+  outline: 3px solid #ffe79d;
+  outline-offset: 4px;
+}
+.isle-hud svg,
+.isle-restart svg {
+  flex-shrink: 0;
+  stroke-width: 1.9;
+  width: 20px;
+  height: 20px;
+}
+.isle-sea {
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+  overflow: hidden;
+  background: #092547;
+}
+.isle-sea:active,
+.isle-sea canvas:active {
+  cursor: grabbing !important;
+}
+.isle-sea canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.isle-glass {
+  pointer-events: none;
+  background:
+    linear-gradient(#010922c9, transparent 24%, transparent 72%, #000b22d6),
+    radial-gradient(ellipse 65% 70% at center, transparent 40%, #01091b70);
+}
+.isle-bar,
+.isle-bar-actions,
+.isle-nav,
+.isle-bottom,
+.isle-tools,
+.isle-log > div,
+.isle-stage-tools,
+.isle-info .isle-cta,
+.isle-info .isle-kicker,
+.isle-bottom p,
+.isle-stage-tools span {
+  display: flex;
+  align-items: center;
+}
+.isle-bar {
+  position: fixed;
+  z-index: 45;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 18px var(--rim);
+  justify-content: space-between;
+  pointer-events: none;
+}
+.isle-bar > * {
+  pointer-events: auto;
+}
+.isle-bar .isle-logo {
+  width: 150px;
+  border-radius: 20px;
+  padding: 6px 13px;
+  background: #f3f9ff;
+  box-shadow: var(--halo);
+}
+.isle-logo img {
+  height: auto;
+  width: 100%;
+}
+.isle-nav,
+.isle-tools,
+.isle-help,
+.isle-reading,
+.isle-back,
+.isle-stage-tools .isle-side-map,
+.isle-menu,
+.isle-menu-button {
+  background: var(--ink);
+  border: var(--stroke);
+  box-shadow: var(--halo);
+  backdrop-filter: blur(16px);
+}
+.isle-nav {
+  padding: 4px;
+  border-radius: 50px;
+  gap: 2px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.isle-nav :is(a, button) {
+  padding: 0 clamp(14px, 1.46vw, 28px);
+  font-size: clamp(15px, 1.19vw, 19px);
+  color: #def1ff;
+}
+.isle-nav [aria-current],
+.isle-nav :is(a, button):hover,
+.isle-tools button:hover,
+.isle-help:hover,
+.isle-reading:hover,
+.isle-back:hover,
+.isle-menu :is(a, button):hover {
+  color: #a2f3ff;
+  background: #275075;
+}
+.isle-nav [aria-current] {
+  box-shadow: inset 0 0 0 1px #74cfea52;
+}
+.isle-bar-actions {
+  gap: 10px;
+}
+.isle-hud .isle-bar-actions .gateway-secondary-action,
+.isle-restart {
+  color: #022640;
+  background: linear-gradient(135deg, #c3fff8, #78dfff);
+  border: 1px solid #dcffff69;
+  font-size: 16px;
+  min-height: 46px;
+  padding: 0 20px;
+  font-weight: 650;
+  box-shadow: 0 6px 27px #0010304d;
+}
+.isle-bar-actions .gateway-secondary-action:hover,
+.isle-restart:hover {
+  filter: brightness(1.1);
+}
+.isle-reading {
+  padding: 0 16px;
+  font-size: 15px;
+  min-height: 46px;
+}
+.isle-bar-actions .isle-menu-button {
+  display: none;
+  min-width: 44px;
+}
+.isle-menu {
+  position: fixed;
+  z-index: 43;
+  right: var(--rim);
+  top: var(--hbar);
+  border-radius: 22px;
+  display: grid;
+  min-width: 246px;
+  padding: 12px;
+  max-height: 70dvh;
+  overflow: auto;
+}
+.isle-hud .isle-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 42;
+  width: 100%;
+  height: 100%;
+  cursor: default;
+  background: #00142a69;
+  border-radius: 0;
+}
+.isle-menu :is(a, button) {
+  justify-content: space-between;
+  border-radius: 12px;
+  padding: 0 14px;
+}
+.isle-log {
+  position: fixed;
+  top: calc(var(--hbar) + 9px);
+  left: var(--rim);
+  pointer-events: none;
+  text-shadow:
+    0 2px 6px #00112bcc,
+    0 2px 16px #00192e;
+}
+.isle-log > div {
+  gap: 9px;
+}
+.isle-log svg {
+  width: 26px;
+  height: 26px;
+  color: #adf3ff;
+}
+.isle-log strong {
+  font-size: clamp(20px, 1.65vw, 32px);
+  font-weight: 650;
+}
+.isle-log .isle-tally {
+  gap: 5px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  margin-top: 6px;
+  color: #daf3ff;
+}
+.isle-tally span {
+  margin-right: 7px;
+}
+.isle-tally i {
+  height: 5px;
+  width: 19px;
+  background: #7492b8a8;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px #000b;
+}
+.isle-tally i[data-found='true'] {
+  background: var(--isle);
+  box-shadow: 0 0 9px var(--isle);
+}
+.isle-pins {
+  pointer-events: none;
+}
+.isle-hud .isle-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 5px 11px 5px 6px;
+  pointer-events: auto;
+  background: linear-gradient(160deg, #12304cfa, #03152bf7);
+  border: 1px solid color-mix(in srgb, var(--isle) 74%, transparent);
+  box-shadow:
+    0 6px 20px #000d2d80,
+    inset 0 1px 0 #ffe9ff2b;
+  font-size: clamp(16px, 1.34vw, 24px);
+  height: clamp(44px, 3.55vw, 62px);
+  gap: 9px;
+  font-weight: 630;
+  text-shadow: 0 2px 5px #010924;
+  will-change: transform;
+}
+.isle-pin::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  position: absolute;
+  bottom: -12px;
+  left: calc(50% - 5px);
+  background: var(--isle);
+  clip-path: polygon(0 0, 100% 0, 50% 84%);
+  filter: drop-shadow(0 0 4px var(--isle));
+}
+.isle-pin span {
+  display: grid;
+  place-items: center;
+  background: var(--isle);
+  color: #081c34;
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 100%;
+}
+.isle-pin span svg {
+  width: 63%;
+  height: 63%;
+  stroke-width: 2.25;
+}
+.isle-pin > svg {
+  color: var(--isle);
+  width: 17px;
+}
+.isle-hud .isle-pin[data-lit],
+.isle-hud .isle-pin:hover {
+  background: var(--isle);
+  color: #061631;
+  text-shadow: none;
+  box-shadow: 0 0 30px color-mix(in srgb, var(--isle) 55%, transparent);
+}
+.isle-hud .isle-pin:is([data-lit], :hover) > svg {
+  color: inherit;
+}
+.isle-bottom {
+  position: fixed;
+  left: var(--rim);
+  right: var(--rim);
+  bottom: max(24px, env(safe-area-inset-bottom));
+  justify-content: space-between;
+  pointer-events: none;
+}
+.isle-bottom > * {
+  pointer-events: auto;
+}
+.isle-help {
+  padding: 0 17px;
+}
+.isle-bottom p,
+.isle-enter {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-shadow: 0 2px 5px #030d24;
+  white-space: nowrap;
+  font-size: 16px;
+}
+.isle-bottom p {
+  pointer-events: none;
+}
+.isle-bottom p svg {
+  margin-right: 10px;
+}
+.isle-bottom p span,
+.isle-stage-tools > span {
+  color: #c5e3ff;
+}
+.isle-enter {
+  background: var(--isle);
+  color: #092542;
+  text-shadow: none;
+  padding: 0 22px;
+  font-weight: 650;
+  box-shadow: 0 0 25px #75daf859;
+}
+.isle-tools {
+  padding: 3px;
+  border-radius: 99px;
+}
+.isle-tools button {
+  width: 44px;
+}
+.isle-hud .isle-back {
+  position: fixed;
+  left: var(--rim);
+  top: calc(var(--hbar) + 16px);
+  padding: 0 18px;
+}
+.isle-info {
+  position: fixed;
+  top: 51%;
+  right: 4vw;
+  transform: translateY(-50%);
+  width: min(39vw, 530px);
+  max-height: calc(100dvh - 154px);
+  overflow: auto;
+  background: linear-gradient(136deg, #102b49ee, #04142df7);
+  border: 1px solid color-mix(in srgb, var(--isle) 46%, transparent);
+  border-radius: 32px;
+  padding: clamp(24px, 2.6vw, 48px);
+  box-shadow:
+    0 28px 90px #000f32bd,
+    inset 0 1px 0 #edfcff29;
+  backdrop-filter: blur(24px);
+  animation: moor 0.44s ease-out both;
+}
+@keyframes moor {
+  from {
+    opacity: 0;
+    translate: 18px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.isle-kicker {
+  color: var(--isle);
+  gap: 7px;
+  font-size: 17px;
+  letter-spacing: 0.03em;
+}
+.isle-kicker span {
+  margin-left: auto;
+  font-size: 14px;
+  letter-spacing: 0.13em;
+}
+.isle-info h2 {
+  font-size: clamp(30px, 3.22vw, 50px);
+  line-height: 1.18;
+  font-weight: 670;
+  margin: 24px 0 12px;
+  letter-spacing: -0.02em;
+}
+.isle-hook {
+  font-size: clamp(18px, 1.5vw, 23px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.isle-steps {
+  display: flex;
+  gap: 4px;
+  margin: 30px 0 16px;
+  padding: 4px;
+  background: #020f24c9;
+  border-radius: 16px;
+}
+.isle-steps button {
+  flex: 1;
+  border-radius: 12px;
+  color: #c5daf2;
+  font-size: clamp(15px, 1.21vw, 19px);
+  min-width: 0;
+}
+.isle-steps button:is([aria-pressed='true'], :hover) {
+  color: var(--isle);
+  background: #243e5a;
+}
+.isle-copy {
+  min-height: 6.8em;
+  line-height: 1.7;
+  font-size: clamp(16px, 1.25vw, 20px);
+  font-weight: 475;
+  color: #d0e4f5;
+}
+.isle-info .isle-cta {
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  justify-content: space-between;
+}
+.isle-cta a {
+  padding: 0 20px;
+  min-height: 50px;
+  color: #071e33;
+  background: var(--isle);
+  font-weight: 650;
+  font-size: 17px;
+}
+.isle-cta button {
+  color: var(--isle);
+}
+.isle-stage-tools {
+  position: fixed;
+  bottom: 24px;
+  left: var(--rim);
+  gap: 14px;
+}
+.isle-stage-tools span {
+  gap: 8px;
+  text-shadow: 0 1px 5px #062445;
+}
+.isle-side-map {
+  padding: 0 16px;
+}
+.isle-guide {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  background: #071c34f7;
+  border: var(--stroke);
+  color: inherit;
+  max-width: min(500px, 94vw);
+  max-height: 90dvh;
+  border-radius: 24px;
+}
+.isle-guide > div {
+  padding: 32px;
+  position: relative;
+}
+.isle-guide > div > svg {
+  width: 38px;
+  height: 38px;
+  color: #86e1ff;
+}
+.isle-guide h2 {
+  font-size: 24px;
+  margin: 16px 0;
+  font-weight: 650;
+}
+.isle-guide p {
+  line-height: 1.72;
+  color: #d2e4f8;
+  margin-bottom: 15px;
+}
+.isle-guide > div > button {
+  position: absolute;
+  right: 10px;
+  top: 12px;
+  width: 44px;
+}
+.isle-guide > div > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.isle-guide > div > div button {
+  color: var(--isle);
+  background: #123254;
+  border-radius: 13px;
+}
+.isle-guide::backdrop {
+  background: #010d24ac;
+  backdrop-filter: blur(8px);
+}
+.isle-restart {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 59;
+}
+.voyage-document[hidden] {
+  display: none !important;
+}
+[data-scene='reader'] .voyage-document,
+.isle-article {
+  position: fixed;
+  top: 0;
+  z-index: 2;
+  left: var(--rail);
+  width: calc(100% - var(--rail) - 1.5%);
+  margin-top: calc(var(--hbar) + 10px);
+  margin-bottom: 22px;
+  height: calc(100dvh - var(--hbar) - 32px);
+  background: linear-gradient(132deg, #091f37fc, #050e1ffe);
+  border: 1px solid #a9ddff40;
+  border-radius: 30px;
+  box-shadow: 0 12px 54px #000c2866;
+  --bf-pad: clamp(16px, 2.45vw, 40px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #51789a82 transparent;
+}
+.isle-article {
+  height: calc(100dvh - var(--hbar) - 32px);
+}
+.isle-article iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+[data-scene='reader'] .isle-bar {
+  background: linear-gradient(#031326f5 3%, #031326de 72%, transparent);
+}
+[data-scene='reader'] .isle-hud {
+  position: static;
+  z-index: auto;
+}
+[data-scene='reader'] .isle-sea,
+[data-scene='reader'] .isle-glass {
+  z-index: 0;
+}
+[data-scene='reader'] .isle-stage-tools,
+[data-scene='reader'] .isle-back {
+  z-index: 3;
+}
+[data-scene='reader']
+  .voyage-document
+  :is(.bf-back[href='/'], .bf-nav, .ocean-scene, .ocean-tabs, .current-floor) {
+  display: none !important;
+}
+[data-scene='reader'] .voyage-document .world-page {
+  background: none;
+}
+[data-scene='reader'] .voyage-document .world-main {
+  padding: var(--bf-pad);
+  min-height: 0;
+}
+[data-scene='reader'] .voyage-document .ocean-intro.ocean-intro {
+  padding-right: 0;
+  min-height: 0;
+  max-width: 100%;
+  padding-top: 8px;
+}
+[data-scene='reader'] .voyage-document .bf-page-intro.ocean-intro {
+  padding-top: 38px;
+}
+[data-scene='reader'] .voyage-document .ocean-intro h1,
+[data-scene='reader'] .offer-title {
+  font-size: clamp(32px, 3.15vw, 54px);
+  line-height: 1.3;
+}
+[data-scene='reader']
+  .voyage-document
+  :is(.offer-intro, .offer-split, .consult-intro, .product-preview) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+[data-scene='reader'] .voyage-document .offer-intro {
+  padding-top: 12px;
+}
+[data-scene='reader']
+  .voyage-document
+  :is(
+    .offer-directory,
+    .bf-footer-body,
+    .event-list,
+    .channel-grid,
+    .founders-grid
+  ) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+[data-scene='reader'] .voyage-document .library-feature :is(p, h2) {
+  max-width: 100%;
+}
+[data-scene='reader'] .voyage-document :is(.library-entry, .library-feature) {
+  font-size: 16px;
+}
+[data-scene='reader'] .voyage-document .library-entry {
+  grid-template-columns: minmax(0, 1fr) 24px;
+  gap: 6px;
+}
+[data-scene='reader'] .library-entry :is(h2, p) {
+  grid-column: 1 / -1;
+}
+[data-scene='reader'] .library-entry svg {
+  grid-column: 2;
+  grid-row: 1;
+}
+[data-scene='reader'] .voyage-document .library-search {
+  width: 100%;
+}
+[data-scene='reader'] .voyage-document [id] {
+  scroll-margin-top: 16px;
+}
+[data-scene='reader'] .voyage-document .bf-legal {
+  flex-wrap: wrap;
+}
+@media (max-width: 1190px) {
+  .isle-reading span {
+    display: none;
+  }
+  .isle-reading {
+    padding: 0;
+    min-width: 44px;
+  }
+  .isle-nav :is(a, button) {
+    padding: 0 12px;
+  }
+  .isle-hud .isle-bar-actions .gateway-secondary-action {
+    padding-inline: 14px;
+    font-size: 15px;
+  }
+  .isle-bar .isle-logo {
+    width: 130px;
+  }
+  .isle-info .isle-cta {
+    gap: 5px;
+  }
+}
+@media (max-width: 1030px) {
+  .isle-bar .isle-nav,
+  .isle-bar .isle-reading,
+  .isle-bottom p span {
+    display: none;
+  }
+  .isle-bar .isle-menu-button {
+    display: inline-flex;
+  }
+  .isle-log {
+    top: 84px;
+  }
+  .isle-log strong {
+    font-size: 17px;
+  }
+  .isle-log svg {
+    width: 19px;
+    height: 19px;
+  }
+  .isle-info {
+    width: 43vw;
+    right: 2vw;
+  }
+  .isle-cta a {
+    font-size: 15px;
+    padding: 0 14px;
+    min-height: 44px;
+  }
+  .isle-cta button {
+    font-size: 15px;
+  }
+  .isle-stage-tools {
+    gap: 7px;
+  }
+  .isle-hud .isle-pin {
+    font-size: 15px;
+    gap: 6px;
+  }
+}
+@media (max-width: 759px), (max-aspect-ratio: 104/100) {
+  @media (min-height: 540px) {
+    [data-voyage][data-scene] {
+      --hbar: 68px;
+      --rail: 0%;
+      --rim: 14px;
+    }
+    .isle-bar {
+      padding: 12px var(--rim);
+    }
+    .isle-hud .isle-back {
+      top: calc(var(--hbar) + 6px);
+      font-size: 14px;
+      padding: 0 13px;
+    }
+    .isle-info {
+      width: calc(100% - 22px);
+      left: 11px;
+      top: auto;
+      bottom: 12px;
+      transform: none;
+      max-height: 48dvh;
+      border-radius: 24px;
+      padding: clamp(17px, 3.6vw, 29px);
+    }
+    .isle-kicker {
+      font-size: 14px;
+    }
+    .isle-info h2 {
+      font-size: clamp(27px, 5vw, 36px);
+      margin: 6px 0;
+    }
+    .isle-hook {
+      font-size: 16px;
+    }
+    .isle-steps {
+      margin: 14px 0 9px;
+    }
+    .isle-steps button {
+      min-height: 39px;
+    }
+    .isle-copy {
+      font-size: 15px;
+      min-height: 5.1em;
+    }
+    .isle-info .isle-cta {
+      margin-top: 10px;
+    }
+    .isle-stage-tools {
+      top: calc(var(--hbar) + 5px);
+      bottom: auto;
+      left: auto;
+      right: var(--rim);
+    }
+    .isle-stage-tools :is(span, .isle-side-map) {
+      display: none;
+    }
+    [data-scene='reader'] .voyage-document,
+    .isle-article {
+      left: 0;
+      width: 100%;
+      margin-top: 36dvh;
+      margin-bottom: 0;
+      height: 64dvh;
+      border-radius: 24px 24px 0 0;
+    }
+    .isle-article {
+      height: 64dvh;
+    }
+    [data-scene='reader'] .isle-back,
+    [data-scene='reader'] .isle-stage-tools {
+      z-index: 1;
+    }
+    [data-scene='reader'] .voyage-document .event-list,
+    [data-scene='reader'] .voyage-document .channel-grid {
+      grid-template-columns: 1fr;
+    }
+    .isle-hud .isle-back,
+    .isle-stage-tools .isle-tools button {
+      min-height: 40px;
+    }
+  }
+}
+@media (max-width: 700px) {
+  .isle-hud .isle-bar-actions .gateway-secondary-action {
+    font-size: 14px;
+    min-height: 42px;
+    padding-inline: 12px;
+  }
+  .isle-bar-actions {
+    gap: 6px;
+  }
+  .isle-bar .isle-logo {
+    width: clamp(95px, 31vw, 128px);
+    min-height: 42px;
+    padding: 6px 9px;
+    border-radius: 14px;
+  }
+  .isle-hud .isle-pin {
+    height: 38px;
+    min-height: 38px;
+    font-size: clamp(13px, 3.7vw, 16px);
+    gap: 5px;
+    padding: 4px 9px 4px 4px;
+  }
+  .isle-pin > svg,
+  .isle-tools .isle-full {
+    display: none;
+  }
+  .isle-log {
+    top: 87px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .isle-log .isle-tally {
+    font-size: 13px;
+    gap: 4px;
+    justify-content: center;
+  }
+  .isle-log strong {
+    font-size: 20px;
+  }
+  .isle-bottom {
+    bottom: max(env(safe-area-inset-bottom), 15px);
+  }
+  .isle-bottom p,
+  .isle-enter {
+    top: -48px;
+    font-size: 15px;
+  }
+  .isle-bottom p {
+    top: -36px;
+  }
+  .isle-guide > div {
+    padding: 20px;
+  }
+  .isle-guide > div > div button {
+    font-size: 14px;
+  }
+}
+@media (max-height: 539px) {
+  [data-voyage][data-scene] {
+    --hbar: 58px;
+    --rim: 12px;
+  }
+  .isle-hud .isle-bar {
+    padding: 7px 12px;
+  }
+  .isle-hud .isle-log,
+  .isle-bottom p,
+  .isle-stage-tools span,
+  .isle-tools .isle-full {
+    display: none;
+  }
+  .isle-bar .isle-nav {
+    display: none;
+  }
+  .isle-bar .isle-menu-button {
+    display: inline-flex;
+  }
+  .isle-hud .isle-pin {
+    font-size: 14px;
+    min-height: 34px;
+    height: 34px;
+    padding: 4px 8px 4px 4px;
+  }
+  .isle-hud .isle-back {
+    top: 61px;
+  }
+  .isle-info {
+    right: 9px;
+    top: 62px;
+    transform: none;
+    padding: 16px;
+    max-height: calc(100dvh - 72px);
+    border-radius: 18px;
+  }
+  .isle-info h2 {
+    font-size: 25px;
+    margin: 10px 0;
+  }
+  .isle-info .isle-steps {
+    margin: 9px 0;
+  }
+  .isle-steps button {
+    font-size: 14px;
+  }
+  .isle-bottom,
+  .isle-stage-tools {
+    bottom: 8px;
+  }
+  .isle-bottom .isle-enter {
+    position: static;
+    transform: none;
+  }
+}
+@media (max-width: 370px) {
+  .isle-hud .gateway-secondary-action svg {
+    display: none;
+  }
+  .isle-tools button {
+    width: 41px;
+  }
+  .isle-help {
+    padding: 0 12px;
+  }
+  .isle-cta button,
+  .isle-cta a {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .isle-info {
+    animation: none;
+  }
+}
+@media print {
+  .isle-hud,
+  .isle-restart,
+  .isle-article {
+    display: none !important;
+  }
+  html:has([data-scene]) {
+    overflow: auto !important;
+  }
+  [data-scene] .voyage-document[hidden],
+  [data-scene='reader'] .voyage-document {
+    display: block !important;
+    width: 100%;
+    margin: 0;
+    left: auto;
+    border: 0;
+    background: none;
+    height: auto;
+    position: static;
+    overflow: visible;
+  }
+}
+
+[data-scene='reader'] .isle-glass {
+  background: linear-gradient(
+    #02112a77,
+    transparent 18%,
+    transparent 82%,
+    #02112a61
+  );
+}
+[data-scene='reader'] .isle-article {
+  overflow: hidden;
+}
+[data-scene='reader'] :is(.isle-bar, .isle-guide) {
+  z-index: 45;
+}
+[data-scene='reader'] .isle-menu {
+  z-index: 43;
+}
+[data-scene='reader'] .isle-menu-button {
+  z-index: 46;
+}
+[data-scene='reader'] .voyage-document .site-page-navigation {
+  display: block !important;
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  height: 0;
+}
+[data-scene='reader'] .site-page-return {
+  padding: 0;
+  height: 0;
+  min-height: 0;
+}
+.isle-hud .isle-steer {
+  width: 82px;
+  height: 82px;
+  position: absolute;
+  bottom: 70px;
+  left: 0;
+  touch-action: none;
+  display: none;
+  border: var(--stroke);
+  border-radius: 100%;
+  box-shadow:
+    inset 0 0 24px #72b8ff45,
+    0 2px 17px #020c2d82;
+  background: #09234290;
+}
+.isle-steer span {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #5c8cbec7, #0a3055);
+  color: #ecfeff;
+  box-shadow:
+    inset 0 2px 1px #bdeeff5c,
+    0 6px 8px #001c37bd;
+}
+@media (pointer: coarse) and (min-height: 650px) {
+  .isle-hud .isle-steer {
+    display: inline-flex;
+  }
+  .isle-bottom p {
+    top: -40px;
+  }
+  .isle-bottom .isle-enter {
+    top: -52px;
+    font-size: 14px;
+    padding-inline: 12px;
+    left: 58%;
+  }
+}
+.isle-hud .isle-beacon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-height: 34px;
+  width: 34px;
+  height: 34px;
+  color: #031832;
+  border: 2px solid #e6f6ffdb;
+  background: var(--isle);
+  font-size: 15px;
+  box-shadow:
+    0 0 0 6px #0017325e,
+    0 6px 18px #0015328a;
+  font-weight: 680;
+  pointer-events: auto;
+}
+.isle-hud .isle-beacon[aria-pressed='true'] {
+  color: #f5feff;
+  background: #052043;
+  box-shadow:
+    0 0 0 4px var(--isle),
+    0 0 0 10px #001c4b67,
+    0 0 25px var(--isle);
+}
+.isle-hud .isle-beacon:hover {
+  box-shadow:
+    0 0 0 5px var(--isle),
+    0 0 0 10px #001c4b67;
+}
+.isle-beacons {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.isle-info {
+  z-index: 2;
+}
+.isle-back,
+.isle-stage-tools {
+  z-index: 3;
+}
+@media (max-width: 759px), (max-aspect-ratio: 104/100) {
+  @media (min-height: 540px) {
+    .isle-hud .isle-beacon {
+      width: 28px;
+      height: 28px;
+      min-height: 28px;
+      font-size: 13px;
+    }
+    [data-scene='reader'] .isle-bar {
+      background: linear-gradient(#031329cd 25%, transparent);
+    }
+  }
+}
+@media (max-width: 460px) {
+  .isle-hud .isle-pin {
+    font-size: clamp(13px, 3.8vw, 16px);
+  }
+  .isle-info .isle-steps {
+    gap: 3px;
+  }
+}
+@media (max-height: 700px) and (max-width: 700px) {
+  .isle-info {
+    max-height: min(56dvh, 338px);
+    padding: 13px 15px;
+    bottom: 6px;
+  }
+  .isle-info h2 {
+    font-size: 24px;
+    margin: 4px 0;
+  }
+  .isle-info .isle-hook {
+    font-size: 15px;
+  }
+  .isle-info .isle-copy {
+    font-size: 14px;
+    line-height: 1.55;
+    min-height: 4.65em;
+  }
+  .isle-info .isle-steps {
+    margin: 7px 0 6px;
+  }
+  .isle-info .isle-cta {
+    margin: 4px 0 0;
+  }
+  .isle-info .isle-kicker {
+    font-size: 13px;
+  }
+  .isle-log {
+    top: 64px;
+  }
+  .isle-log strong {
+    font-size: 17px;
+  }
+  .isle-log .isle-tally {
+    margin-top: 2px;
+  }
+  .isle-bottom p {
+    display: none;
+  }
+}
+@media (min-width: 701px) and (max-width: 1050px) {
+  .isle-log {
+    top: auto;
+    bottom: 104px;
+  }
+  .isle-hud .isle-pin {
+    font-size: 14px;
+  }
+}
+@media (max-height: 799px) and (min-width: 1031px) {
+  .isle-log {
+    top: 80px;
+  }
+}
+@media (max-height: 650px) and (max-width: 440px) {
+  .isle-log .isle-tally {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .isle-bottom a.isle-enter {
+    font-size: 13px;
+    left: auto;
+    right: 0;
+    transform: none;
+    top: -57px;
+    padding-inline: 12px;
+  }
+}
+@media (max-height: 539px) {
+  .isle-bottom a.isle-enter {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+}

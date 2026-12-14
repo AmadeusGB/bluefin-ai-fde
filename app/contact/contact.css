@@ -1,0 +1,119 @@
+/* finesse · register=brand · A=midnight+ice-blue · C=contact guide */
+.consult-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 88px);
+  align-items: center;
+  padding: clamp(36px, 5vw, 70px) 0;
+  border-bottom: 1px solid var(--bf-line);
+}
+.consult-intro h1 {
+  font-size: clamp(38px, 4.9vw, 64px);
+  font-weight: 680;
+  line-height: 1.3;
+  margin: 14px 0;
+}
+.consult-intro p:not(.micro),
+.consult-intro address {
+  font-size: 17px;
+  line-height: 1.85;
+  font-style: normal;
+  color: var(--bf-muted);
+}
+.consult-intro .contact-links {
+  margin: 20px 0 10px;
+  gap: 4px;
+}
+.consult-intro .contact-links a {
+  width: fit-content;
+}
+.consult-intro .contact-links a:hover {
+  color: var(--bf-accent);
+}
+.consult-guide {
+  padding: clamp(24px, 3.3vw, 46px);
+  background: #0e1d31;
+  border-radius: 28px;
+  border: 1px solid var(--bf-line);
+}
+.consult-guide fieldset,
+.consult-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.consult-guide button:not(dialog button) {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  cursor: pointer;
+  border: 1px solid #a0c6ef45;
+  padding: 0 14px;
+  border-radius: 24px;
+  white-space: nowrap;
+  font-size: 16px;
+}
+.consult-guide button:not(dialog button):hover {
+  border-color: var(--bf-accent);
+}
+.consult-guide button[aria-pressed='true'] {
+  background: #1b3859;
+  color: #b9e4ff;
+  border-color: #8ad6ffa8;
+}
+.consult-intro .consult-guide > p {
+  font-size: clamp(18px, 1.5vw, 21px);
+  color: var(--bf-ink);
+  padding: 24px 0;
+  min-height: 9em;
+  overflow-wrap: anywhere;
+}
+.consult-actions .gateway-secondary-action {
+  background: var(--bf-accent);
+  color: #091626;
+  font-weight: 600;
+}
+.consult-note {
+  display: block;
+  color: var(--bf-muted);
+  font-size: 15px;
+  margin-top: 16px;
+  line-height: 1.7;
+}
+.consult-channels {
+  font-size: clamp(26px, 2.7vw, 38px);
+  margin-top: 52px;
+  font-weight: 650;
+}
+@media (max-width: 950px) {
+  .consult-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .consult-intro .consult-guide > p {
+    min-height: 0;
+  }
+}
+@media (max-width: 540px) {
+  .consult-guide {
+    padding: 18px;
+    border-radius: 22px;
+  }
+  .consult-guide fieldset {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .consult-guide button:not(dialog button) {
+    padding-inline: 8px;
+  }
+  .consult-actions > button {
+    width: 100%;
+  }
+  .consult-intro .contact-links a {
+    font-size: 18px;
+  }
+  .consult-intro address {
+    font-size: 16px;
+  }
+}

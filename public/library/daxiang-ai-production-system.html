@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大向未来AI生产系统理论 V0.3 · 刘向（大向）｜蓝旗鱼 AI 知识库</title>
+<meta name="author" content="刘向（大向）">
+<meta name="description" content="刘向（大向）用一笔工厂加单，讨论 AI 时代个人的优势、未来公司架构和第一支 AI 团队如何组建。用两次换位检验个人能否迁移经验、岗位能否顺利交接。">
+<link rel="canonical" href="https://lqy-ai.com/library/daxiang-ai-production-system.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="大向未来AI生产系统理论 V0.3">
+<meta property="og:description" content="刘向（大向）用一笔工厂加单，讨论 AI 时代个人的优势、未来公司架构和第一支 AI 团队如何组建。用两次换位检验个人能否迁移经验、岗位能否顺利交接。">
+<meta property="og:url" content="https://lqy-ai.com/library/daxiang-ai-production-system.html">
+<meta property="og:site_name" content="蓝旗鱼 AI">
+<meta property="og:image" content="https://lqy-ai.com/events/2026/agic-0827.webp">
+<meta property="og:locale" content="zh_CN">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://lqy-ai.com/library/daxiang-ai-production-system.html#content","mainEntityOfPage":"https://lqy-ai.com/library/daxiang-ai-production-system.html","headline":"大向未来AI生产系统理论","version":"0.3","inLanguage":"zh-CN","description":"刘向（大向）用一笔工厂加单，讨论 AI 时代个人的优势、未来公司架构和第一支 AI 团队如何组建。用两次换位检验个人能否迁移经验、岗位能否顺利交接。","author":{"@type":"Person","@id":"https://lqy-ai.com/founders/liuxiang#person","name":"刘向（大向）","alternateName":"大向","url":"https://lqy-ai.com/founders/liuxiang"},"publisher":{"@type":"Organization","@id":"https://lqy-ai.com/#organization","name":"蓝旗鱼科技"},"dateModified":"2026-12-13","sameAs":"https://github.com/liuxiang8013-star/daxiang-ai-production-system/blob/74c7a1d9ecf2af2ecf26e2e7e71e34d66ca2f3b7/README.md","keywords":["个人AI生产系统","公司AI生产系统","无感知识生长系统","Agent授权协同机制","PAPS","CAPS","AKGS","AI团队","岗位Agent"],"citation":["https://a2a-protocol.org/latest/specification/","https://www.nber.org/papers/w35720","https://zapier.com/blog/raising-ai-fluency-bar-in-hiring/","https://doi.org/10.1057/palgrave.emr.1500057","https://doi.org/10.2307/3556620","https://library.serviceinnovation.org/KCS/KCS_v6/KCS_v6_Practices_Guide/030/030","https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization","https://www.news.cn/tech/20260518/80ecfabb39544deca729af1e83600780/c.html","https://finance.sina.com.cn/jjxw/2026-06-30/doc-inifehke3497389.shtml"]}</script>
+<style>
+:root{--ink:#0b1238;--paper:#f8f7f2;--blue:#234bb9;--line:#ccd3df;--dim:#535f73;--pale:#e8eefc}
+*{box-sizing:border-box}
+html{scroll-padding-top:22px}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.94 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+::selection{background:#cdd5ff;color:#07103c}
+a{color:var(--blue);text-underline-offset:.21em;text-decoration-thickness:1px}
+a:hover{color:#071541}
+:focus-visible{outline:3px solid #4274ff;outline-offset:3px}
+.mast,footer,.cover,.layout{max-width:1200px;padding-inline:40px;margin:auto}
+.mast,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;padding-block:21px}
+.mast a,footer a{text-decoration:none;font-weight:700}
+.mast a:first-child{letter-spacing:.03em;color:var(--ink);font-size:18px}
+.hero{background:var(--ink);color:#fff}
+.cover{padding-block:clamp(40px,6vw,84px);position:relative}
+.kicker{font-size:14px;letter-spacing:.12em;font-weight:700;color:#bcd3ff}
+h1,h2,h3{line-height:1.42;text-wrap:pretty}
+h1{font-size:clamp(29px,5.1vw,62px);margin:18px 0 12px;letter-spacing:-.024em}
+.cover p{font-size:clamp(19px,2.2vw,26px);color:#e0e8ff;margin:0;line-height:1.65}
+.by{display:flex;flex-wrap:wrap;gap:5px 24px;font-size:15px;margin-top:32px;color:#d4daf3}
+.by a{color:white}
+.layout{display:grid;grid-template-columns:minmax(0,802px) minmax(180px,235px);justify-content:space-between;gap:56px;padding-block:54px}
+article{min-width:0}
+h2{font-size:clamp(25px,2.45vw,32px);border-top:1px solid var(--line);margin:2em 0 .76em;padding-top:1.35em}
+h2:first-child{border:0;margin-top:0;padding-top:0}
+h2:target{color:var(--blue)}
+h3{font-size:1.22em;margin:1.8em 0 .6em}
+p{margin:0 0 1.08em}
+p,li{letter-spacing:.01em}
+strong{color:#0b2458}
+blockquote{margin:1.3em 0;border-left:4px solid var(--blue);background:var(--pale);padding:16px 22px}
+blockquote p:last-child,.key p:last-child{margin:0}
+ol,ul{padding-inline-start:1.6em}
+li{margin:.58em 0}
+li::marker{font-weight:700;color:var(--blue)}
+.key{padding:19px 21px;border:1px solid var(--line);font-size:16px}
+.key a{display:inline-block}
+.key strong{display:block;font-size:14px;color:var(--dim)}
+aside{position:sticky;top:28px;max-height:calc(100vh - 56px);overflow:auto;align-self:start;font-size:15px;border-top:2px solid var(--ink);padding:17px 4px 10px}
+aside a,aside strong{display:block;padding-block:5px}
+aside a{color:#435379;text-decoration:none}
+aside a:hover{text-decoration:underline}
+aside a:last-child{border-top:1px solid var(--line);padding-top:13px;margin-top:1em;color:var(--blue)}
+.table{margin:1.5em 0;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:16px;line-height:1.7;text-align:left;background:white}
+td,th{padding:13px 15px;border:1px solid var(--line);vertical-align:top;min-width:7em}
+th{background:var(--pale);color:#112656}
+td:first-child{font-weight:600;color:#102a5c}
+tbody tr:nth-child(even){background:#f7f9fe}
+footer{border-top:1px solid var(--line)}
+@media(max-width:920px){.layout{display:block;padding-block:38px}aside{display:none}.mast,footer,.cover,.layout{padding-inline:clamp(18px,5vw,38px)}}
+@media(max-width:610px){body{font-size:17px}.mast,footer{font-size:14px}.mast a:first-child{font-size:16px}.by{font-size:14px;gap:5px 12px}.by span{display:block;width:100%}.key{padding:14px}.table:before{content:"左右滑动查看表格";display:block;font-size:13px;color:var(--dim);margin-bottom:6px}td,th{padding:10px}h1{text-wrap:balance}h2{margin-top:1.5em;padding-top:1.1em}blockquote{padding:14px 17px}}
+@media print{body{font-size:10pt;line-height:1.65;background:white}.mast,aside,footer,.key{display:none}.cover,.layout{display:block;padding:0}.hero,.cover p,.by,.by a,.kicker{background:white;color:var(--ink)}.by{margin:1em 0 2em}h1{font-size:23pt}h2,h3{break-after:avoid;font-size:15pt}tr,blockquote{break-inside:avoid}.table{overflow:visible}.table:before{display:none}table{min-width:0;font-size:9pt}td,th{padding:6px;min-width:0}a{color:inherit}}
+</style>
+<link rel="stylesheet" href="./ocean-book.css">
+</head>
+<body id="top">
+<nav class="mast" aria-label="站点导航"><a href="/">蓝旗鱼 AI</a><a href="/knowledge">返回知识库 ↗</a></nav>
+<main>
+<header class="hero"><div class="cover">
+<div class="kicker">实践理论　/　V0.3 公开版</div>
+<div class="ocean-book" aria-hidden="true">
+  <div class="ocean-folio">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+</div>
+<h1>大向未来AI生产系统理论</h1>
+<p>人换了公司，能力能不能带走？<wbr>公司换了人，工作能不能接上？</p>
+<div class="by"><a rel="author" href="/founders/liuxiang">理论提出者　刘向（大向）</a><span>首次系统整理　<time datetime="2026-11-27">2026 年 11 月 27 日</time></span><span>本次修订　<time datetime="2026-12-13">2026 年 12 月 13 日</time></span></div>
+</div></header>
+<div class="layout">
+<article>
+<h2 id="abstract">摘要</h2>
+<p>一名员工用 AI 交出了一份好结果。公司想知道，明天换个人，这件事还能不能做好；员工也想知道，明天换家公司，今天学到的办法还管不管用。这两个问题，不能靠同一份好结果来回答。</p>
+<p><strong>AI 生产系统</strong>是一套组织工作的办法。人带着知识和经验，调度 AI 助手与业务工具，在明确的责任和权限内完成任务、验收结果，再根据实际反馈修正下一次的做法。这里的“生产”包括接订单、核交期、出月报、处理售后等有明确使用者和验收标准的工作。</p>
+<p>《大向未来AI生产系统理论》讨论个人 AI 生产系统（PAPS）如何接入公司 AI 生产系统（CAPS），不同岗位如何通过 Agent 授权协同机制（A2A）一起办事，以及无感知识生长系统（AKGS）如何让一次纠错对以后的工作有用。</p>
+<p><strong>核心命题：一项工作可以同时产生当次交付、个人学习和岗位能力积累。完成了第一项，不等于后两项也发生了。</strong> 个人能否迁移，要换一套条件再试；岗位能否接续，要换一个人接着办。两边都比原来做得好，才有理由谈个人与组织的双向能力生长。</p>
+<p>这是一套面向个人、小团队和企业业务岗位的实践理论。下文区分框架定义、设计建议、模拟推演和有待检验的预测。案例不代表客户实绩，文中日期是整理与修订日期。</p>
+<nav class="key" aria-label="按问题和理论阅读">
+<p><strong>按问题阅读</strong>　<a href="#paps">个人的优势</a> · <a href="#caps">未来的公司架构</a> · <a href="#team">第一支 AI 团队</a> · <a href="#a2a">老板与跨岗授权</a> · <a href="#akgs">经验留在哪里</a> · <a href="#metrics">岗位考核与投入回报</a> · <a href="#testing">两次换位检验</a></p>
+<p><strong>按理论阅读</strong>　<a href="#order">加单案例</a> · <a href="#framework">框架定义</a> · <a href="#method">道法术器</a> · <a href="#research">研究与实践对照</a> · <a href="#limits">边界与预测</a> · <a href="#version">术语和版本</a></p>
+</nav>
+<h2 id="order">一、一笔加单，把三件事分开看</h2>
+<p>周三下午，客户发来消息：“能不能再加 1,000 件，周五到我仓库？”</p>
+<p>销售查到库存 800 件。AI 很快起草了回复：“没问题，我们会安排。”</p>
+<p>我会先按住这封信。客户问的是周五能不能到货，系统给的是今天的库存。这中间还隔着已经答应给别人的货、补产、质检和末班车。</p>
+<p>把条件稍微改一下，同一个数字就会给出不同的答案。以下两种情形互相独立，假设规格一致，也没有其他扣减项。</p>
+<div class="table" role="region" aria-label="
+" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">仓库显示的 800 件是什么意思</th>
+<th scope="col" style="text-align: right;">这张单现在可以分到多少</th>
+<th scope="col" style="text-align: right;">还差多少</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>现存量 800 件，内含已为其他订单预留的 300 件</td>
+<td style="text-align: right;">800 − 300 ＝ 500 件</td>
+<td style="text-align: right;">500 件</td>
+</tr>
+<tr>
+<td>可售量 800 件，系统已经扣除了预留</td>
+<td style="text-align: right;">800 件</td>
+<td style="text-align: right;">200 件</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果屏幕上只有“库存 800”，还没查到字段定义，暂时就不能报缺口。即使证实能分到 800 件，也只能回答货够不够，不能据此答应周五送到。</p>
+<p>这时销售已经可以回复客户：</p>
+<blockquote>
+<p>我先按周五到您仓库的要求核。现在还要确认可分给这张单的数量和最后一班车。如果整批赶不上，您能接受分批到货吗？</p>
+</blockquote>
+<p>这段回复让客户知道我们听懂了，也给后面的决定留出了选择。业务员还需要约好下次答复时间，并把它记进待办。客户接受分批，只是多了一个方案，仍然要查每一批能到多少、什么时候到。</p>
+<p>同一件事，站在三个位置看，问题完全不同。</p>
+<ul>
+<li><strong>员工关心个人优势。</strong> 换了软件，还认不认得“现存”和“可售”的差别？能不能想到查清这个差别以后，还得查物流？</li>
+<li><strong>管理者关心组织架构。</strong> 仓库确认了数量，生产还没回话，碰上换班，谁继续追？谁有权对外承诺？</li>
+<li><strong>老板关心 AI 团队。</strong> 该先开发一个自动回信的助手，还是先让销售、仓管和物流把交期核对清楚？</li>
+</ul>
+<p>我的选择是先把核对交期这件事做完整。交给客户的成果，是一项有依据、有人负责兑现的答复。生成一封信只是其中一步。</p>
+<h2 id="framework">二、三个系统和一个协同机制</h2>
+<p><strong>任务是一次工作的单位，岗位是持续责任的单位。</strong> 这笔加单会结束，销售对客户承诺的责任还在。岗位可以由不同的人接手，同一个人也可能兼几个岗位。</p>
+<p>本文把能根据目标调用获准的资料和工具、执行步骤并反馈结果的 AI 助手称为智能体（Agent）。说它是“数字员工”，是为了方便讨论职责、交接和考核。实际作决定、授权、验收和承担责任的仍是人。</p>
+<div class="table" role="region" aria-label="
+" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">概念</th>
+<th scope="col">在本理论中的定义</th>
+<th scope="col">在加单中怎样体现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PAPS｜个人 AI 生产系统</td>
+<td>个人围绕专业判断，组织可用的知识、经验、工作方法和 AI 助手，持续交付可验证结果</td>
+<td>销售想到先查库存定义，再从到货时间倒推</td>
+</tr>
+<tr>
+<td>CAPS｜公司 AI 生产系统</td>
+<td>公司把企业知识、岗位智能体、人员、授权和任务记录组织起来，让业务在分工和人员变化中持续运转</td>
+<td>换班后，接手人知道哪些条件已确认，哪项仍欠答复</td>
+</tr>
+<tr>
+<td>AKGS｜无感知识生长系统</td>
+<td>在授权范围内，从真实工作中发现、核实、更新和复用经验，分别服务个人和公司</td>
+<td>个人练习识别字段含义，企业维护当前系统的字段说明和测试订单</td>
+</tr>
+<tr>
+<td>A2A｜Agent 授权协同机制</td>
+<td>个人、岗位、公共服务和任务智能体在限定范围内查询、委托、执行、反馈和升级异常</td>
+<td>销售获准查询可用量，但不能凭这次查询把货锁给客户</td>
+</tr>
+</tbody>
+</table></div>
+<p>PAPS 和 CAPS 是两套有各自边界的生产系统。AKGS 贯穿两边，A2A 解决跨边界办事时的授权和协作问题。个人独立工作时可以只用 PAPS。公司允许接入的也可以只是一个方法、一份经过检查的模板，未必是员工平时使用的账号、模型或全部个人记忆。</p>
+<p>一次任务里，先由人说明目标、规则和判断标准，再由获准的助手查证和执行。跨岗位的请求要有人接，未决事项要有去向。验收之后，实践中发现的新情况才有机会改变下一次做法。<strong>个人与公司共享的是完成这项工作所需的条件，双方学到的东西可以不同。</strong></p>
+<h2 id="paps">三、AI 时代，个人的优势是什么？</h2>
+<p>同一个模型，拿到同样一张表，为什么有人敢马上答应客户，有人还要多问一句？在我看来，一个人过去吃过的亏、见过的例外，只有在今天帮他改了一个决定，才在这件工作上体现出价值。</p>
+<h3>经验怎样变成个人 AI 生产系统</h3>
+<p>我会请做过这类业务的人回想：上次你替同事拦下一次错误，是因为看到了什么？“我有经验”很难交给助手。“客户说周五要货，先问周五发出还是周五签收”，就能用到下一张单上。</p>
+<p>PAPS 里，专业判断决定哪些问题值得先问。个人知识库保存概念、依据和资料来源，经验库保留做过的选择、结果和当时的条件。人拆解任务，安排助手和工具去做，再验收并对自己的决定负责。这些能力彼此配合，才有可能跟着人迁移。</p>
+<p>具体到个人使用，我建议把两张卡分开：</p>
+<ul>
+<li><strong>个人说明</strong>：我做什么工作、服务谁、通常怎样判断、哪些信息不应进入任务。换公司或切换身份时，重新核对哪些内容还适用。</li>
+<li><strong>助理入职卡</strong>：本次由它做什么、可用什么资料、交给谁、遇到什么必须停。卡片上写了“你是销售主管”，并不会授予它代表公司签约的权力。</li>
+</ul>
+<h3>第一次怎么交代，第二次怎么复用</h3>
+<p>遇到新任务，我倾向于先讨论。让助手复述它理解的工作，列出尚不清楚的地方，先拿一笔小样给人看。要求可以按五步讲清楚：</p>
+<div class="table" role="region" aria-label="
+" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">交代什么</th>
+<th scope="col">交期核对示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>背景</td>
+<td>客户临时加单，销售准备答复，库存可能已被其他订单占用</td>
+</tr>
+<tr>
+<td>目标</td>
+<td>判断周五能到多少，整批不可行时列出替代方案</td>
+</tr>
+<tr>
+<td>资料</td>
+<td>需求记录、库存定义与查询时间、排产计划、质检和班车安排</td>
+</tr>
+<tr>
+<td>边界</td>
+<td>只查获准的资料，不自行锁货、插单、报价或对外发送</td>
+</tr>
+<tr>
+<td>交付与验收</td>
+<td>把已确认的量、还缺的证据、负责人、答复时间交给销售复核</td>
+</tr>
+</tbody>
+</table></div>
+<p>收结果时，换五个问题：<strong>完整吗？正确吗？有证据吗？守边界吗？能行动吗？</strong> 数量对了却没查车次，属于不完整；说要尽快处理却没说由谁在什么时候回话，属于下一步没交代清楚。</p>
+<p>人确认过流程，再把它写成可复用的操作方法（Skill）。客户发来的加单是资料；理解预留量和可售量的关系是知识；这家公司用哪个字段、谁有权分货是规则；按顺序查字段、验数量、查班次、列例外是操作方法。规则改动时，应该能查到是哪一版生效，避免在许多提示词里逐个改数字。</p>
+<p>下一次换一批数据重做。输入和规则没变的部分可以直接跑，条件变了的部分重新确认。能用一句话重跑，靠的是第一次把条件和检查办法做扎实。</p>
+<h3>未来企业招聘的，会不会是一个人的整套 PAPS？</h3>
+<p>这是我的一个预测。企业可以看应聘者怎样带着自己的方法和 AI 助手完成任务，而无须查看他的私人知识库。</p>
+<p>面试时先给一份虚构的加单，允许使用约定工具。第一轮按现存量核算；第二轮给出另一家公司的可售量，并说明系统已扣过预留，问哪些结论要变、哪些不变、为什么。候选人如果改了缺口，却仍坚持在班次未核实前答应交货，说明计算和履约判断还得分开看。</p>
+<p>带新人也可以用这道题。先把师傅的做法给新人看，等他做完，再撤掉样稿，给一笔没见过的订单。允许他继续用 AI，考查的是会不会组织新任务。另设一轮不使用助手的检查，才能观察他独立识错的能力。两轮回答的问题不同。</p>
+<h2 id="caps">四、未来的公司架构是什么样的？</h2>
+<p>我会给同一家公司画两张图。<strong>组织架构图说明谁向谁负责，任务协作图说明一件事怎么穿过部门、把依据送到能作决定的人手里。</strong> 公司层级是否减少，要看原来哪些环节只在传信息，哪些环节还需要人处理资源冲突和例外。</p>
+<h3>第一张图：谁长期负责，岗位保留什么</h3>
+<p>以这家模拟工厂为例，业务负责人对交期承诺负责，销售经办人跟客户确认需求和选择；仓库负责人对可分配数量负责，生产负责人对合格品交付时间负责，物流负责人对运输条件负责。两张订单争用同一批货，超出各自权限的取舍要交给能协调这些岗位的人。组织图上最值得写清楚的，是每项承诺的负责人、替补人和决定权限。</p>
+<p>在 CAPS 里，我把岗位 Agent 看作一项持续职责在系统里的承载者。以销售跟单为例，它保留这个岗位的目标、服务标准、当前权限、协作对象、已作承诺、未结任务和证据。一个聊天窗口关掉、一个人离职、一个模型停用，都不应该让这笔客户承诺消失。</p>
+<blockquote>
+<p>岗位生产单元 ＝ 当前责任人及其获准接入的 PAPS ＋ 岗位 Agent ＋ 企业授权资源。</p>
+</blockquote>
+<p>这个式子说明分工，不能用来推算替代了多少人。个人 Agent 跟人，岗位 Agent 跟职责，任务 Agent 跟项目。多个岗位可以调用同一项公共查询服务，每次仍要核对调用方的身份和可见范围。一个人兼几个岗位，也不能把各岗位权限混在一起。</p>
+<p>长期存在也有终点。岗位撤并，先明确哪个岗位接手原有承诺和未决事项，再停用不再需要的助手，收回旧权限。需要保留的记录按企业规定处理。这和永久保留某个账号是两回事。</p>
+<h3>第二张图：临时加单怎样跨岗位办理</h3>
+<div class="table" role="region" aria-label="
+" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">任务经过哪里</th>
+<th scope="col">谁负责核实</th>
+<th scope="col">应交给下一位什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>销售接单</td>
+<td>销售核对规格、增量、地址和客户要求的到货时间</td>
+<td>可核对的客户需求，哪些条件还可以商量</td>
+</tr>
+<tr>
+<td>仓库查量</td>
+<td>仓管核对字段含义、占用情况和数据时间</td>
+<td>本单可用数量、有效条件，是否已经预留</td>
+</tr>
+<tr>
+<td>生产、物流并行核查</td>
+<td>生产确认合格品可交时间，物流确认截单和送达时间</td>
+<td>各方案能交的批次与数量，来不及的原因</td>
+</tr>
+<tr>
+<td>有权人选择方案</td>
+<td>业务负责人处理冲突；涉及超权限事项再请示</td>
+<td>批准的方案、承诺范围、谁回复客户</td>
+</tr>
+<tr>
+<td>销售确认和跟进</td>
+<td>销售核实客户是否接受，跟到实际交付</td>
+<td>客户回复、履约结果、未结问题和下一位责任人</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里有两个不同的终点。<strong>交期答复任务</strong>可以在客户收到有依据的答复时办结；一旦客户接受并形成承诺，<strong>履约任务</strong>还得有人持续跟踪。把“邮件已发”当成“订单已完成”，正是公司里容易被忽略的一处断点。</p>
+<p>一笔单可以临时找到不同岗位帮忙。项目结束以后，临时协作关系可以解除，售后、质量追溯和后续承诺仍得有人接。一张图强调常设责任，另一张图允许临时组队。</p>
+<p>这也解释了为什么有的公司每个人都用上 AI，客户却没少等一分钟。销售写单更快，仓库却一直在补问规格，省下的时间就花在下个部门了。两笔急单又同时争用一条产线时，主管要判断先做谁的、影响了谁、怎么解释。把进度汇总交给 AI，并没有替公司做掉这些取舍。</p>
+<h3>人岗绑定、交接和解绑</h3>
+<p>入职时，负责人先说明岗位目标、判断标准和职责边界，给新人自己的账号和必要权限，确认哪些个人方法可以接入。岗位 Agent 帮他梳理在办事项、历史决定、协作对象、风险和第一周的工作。新人接手之前，应亲自核对其中一笔任务。</p>
+<p>换班时，交接“已确认什么、依据在哪、还缺什么、等谁答复、何时追问、什么情况要升级”。接手人确认接单以后，原经办人才知道责任交给了谁。若无人接单，由预先指定的负责人接管，不能让工作停在群里一句“收到”。</p>
+<p>离岗时，解除人与岗位的绑定，核查原权限、关联自动任务和待批事项。公司保留获准留存的业务记录，个人保留可以合法使用的方法和经验。具体资料能否带离，按授权和约定确认；系统能复制文件，并不说明个人有权带走它。</p>
+<p>这些安排合在一起，构成 CAPS 的七个部分。企业大脑维护共用知识和规则，岗位 Agent 保存各自的工作状态，PAPS 让人把自己的方法带到岗位上。A2A 组织跨岗协同，任务与决策系统跟踪谁接手和谁拍板。岗位 KPI 与审计用来发现问题，组织学习负责把确认有效的改法带到下一次工作里。小公司可以用一套现有工具承担好几项功能。</p>
+<h2 id="a2a">五、A2A：跨岗位合作，谁把哪一部分权力交给了谁？</h2>
+<p>销售问仓库“这批货还能卖多少”，跟要求仓库“把货锁给我”，后果完全不同。我把智能体之间的合作分成三类：</p>
+<ol>
+<li><strong>查询。</strong> 在获准范围内读取并返回信息。销售可以收到可用量，不一定需要拿到占用这些货的其他客户名单。</li>
+<li><strong>委托。</strong> 交代目标，请另一个岗位完成判断或准备方案。比如请生产评估能否补足缺口，不能据此要求它改排产。</li>
+<li><strong>授权执行。</strong> 在指定条件、范围和确认点内改变业务状态。批准预留某批货，不包含改价格、改别人的订单或向客户作承诺。</li>
+</ol>
+<h3>一张可交接的数字任务单</h3>
+<p>下面按“现存量 800、其他订单已预留 300”的情形示范。时限用实际业务节点表示，实施时要由经办人补齐具体日期和时间。</p>
+<div class="table" role="region" aria-label="
+" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">字段</th>
+<th scope="col">加单核对示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发起与接收</td>
+<td>销售经办人通过销售助手发起；仓库、生产和物流各自接单，销售负责汇总</td>
+</tr>
+<tr>
+<td>目标与范围</td>
+<td>核实加单 1,000 件周五能到多少。只查与本单有关的库存、可交时间和车次</td>
+</tr>
+<tr>
+<td>已核实的事实</td>
+<td>查询时可分配 500 件，缺口 500 件；尚未锁货。保留库存定义、查询时间和原始记录位置</td>
+</tr>
+<tr>
+<td>待办与期限</td>
+<td>生产核补产与质检，物流核截单与送达。以客户约定答复时点和末班车截单时点中更早者为限，另留审批时间</td>
+</tr>
+<tr>
+<td>允许和禁止</td>
+<td>可以准备整批、分批或延期方案。不能自行调走预留库存、插单、加价或发出承诺</td>
+</tr>
+<tr>
+<td>异常交给谁</td>
+<td>库存变化、班次将过、部门意见冲突或无人接单，立即交业务负责人处理</td>
+</tr>
+<tr>
+<td>验收及反馈</td>
+<td>有权人复核数量、到货时间和证据。销售确认客户选择；形成承诺后登记履约责任人，保留后续结果</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里还有一个容易出错的时刻：查询时有货，等到准备答复，另一张单已经把货占了。查到的数量只说明查询当时的情况。对外承诺前，要复核依据是否仍然有效，并按规则完成所需的预留或批准。审批所依据的条件变了，就把受影响的部分交回去重核。</p>
+<p>正式接入系统时，接收方既要核实自己能不能做，也要核实对方能不能收、可以拿去做什么。一次请求到期或撤销，原授权就不应继续生效。由人在两个对话框之间转贴材料可以演练分工，不能证明系统已经做到了自动授权、撤销和审计。</p>
+<p>本文用 A2A 指上述管理安排。<a href="https://a2a-protocol.org/latest/specification/">Agent2Agent 技术协议</a>讨论的是智能体互操作。采用协议不代表公司已经定好了谁能代表谁、授权多久、哪一步必须由人确认。</p>
+<h3>老板决策 Agent 该给老板看什么</h3>
+<p>老板想知道各店今天的经营情况，可以让助手向运营岗位请求授权汇总。不必因此把每个店铺的登录账号交给老板助手。</p>
+<p>我会把它的收件箱分成两条通道。</p>
+<p><strong>已经核实的经营结果</strong>，说明统计口径、结论、关键依据、值得做的选择和复核时间。常规事项自动记录，当天要办的集中提醒，部门之间不能自行解决的冲突进入决策清单。</p>
+<p><strong>还没核实、但等不起的风险</strong>，先报已知事实、未知项、影响范围、当前责任人和最迟决定时间。末班车快截单了，生产还没确认，就应该马上说明可能失去哪个选择。不能等结论完全明确才第一次提醒，更不能把推测写成已确认的交期。</p>
+<p>老板作了选择，结果要返回接单岗位，由经办人落实，再回报实际效果。历史偏好可以帮助排序。只有公司事先明确授权、条件可核验且能够撤销的低风险动作，才适合自动处理。付款、报价、合同、人事及对外承诺等高风险动作，保留有权人的明确确认。</p>
+<h2 id="akgs">六、AKGS：这次纠正的错，下次还会不会犯？</h2>
+<p>一个业务员今天发现“库存”含义有歧义，改掉了错误的回复。此时可以确认的是，他救回了这一单。要判断公司学到了什么，得等下一笔相似订单来了再看。</p>
+<p>我说的“无感”，是经办人不必离开本职工作，再把同一件事写几遍。日常文件、审批、任务回执、复盘和经许可的沟通记录，都可以提供线索。哪些能收、谁能用、允许保留多久，要事先讲清楚。<strong>无感收集仍须知情授权；自动提取的内容只能先当线索。</strong></p>
+<h3>一次纠错，留下两种不同的东西</h3>
+<p>对个人，值得记住的是一个判断方法：“看见数量，先问这个数字已经扣过什么。”换成财务的净收入、可用预算，也值得先弄清已经扣过什么，再决定是否要减。</p>
+<p>对公司，值得留下的是一条能核查的说明：“哪套系统、哪张表、哪个字段，从什么时候起怎样计算，谁确认过，系统变更以后谁来复测。”这要配上对应的样本。否则下一位同事照抄“减掉预留量”，到了新系统就会重复扣减。</p>
+<p>两边可以从同一项工作学到不同的东西，不必互相复制整个知识库。</p>
+<h3>谁决定一条经验能不能成为规则</h3>
+<ol>
+<li>在允许的记录中找出处理前后的差别，保留出处。禁止采集的内容不进入系统。</li>
+<li>先判断错在哪里。缺原始资料就补证据，业务口径不清就找负责人定口径，计算出错就改校验，权限不明就重新核权。</li>
+<li>区分一次性事实、个人判断、例外处理和通用规则。候选内容去重、关联旧版本，冲突未解决时并列保留，不能静默覆盖。</li>
+<li>有权人确认适用对象、生效日期、失效条件、维护人和权限。个人、企业共享和企业受限内容分别管理。索引、摘要及看板沿用相应的访问边界。</li>
+<li>把生效的改动接回流程，用一笔应该采用和一笔不应该采用的任务分别测试。下次记录用了哪版、改变了什么动作、结果如何。规则失效时停用或回退，历史记录用于追溯。</li>
+</ol>
+<p>客服也能说明这个区别。客户说：“上次包装压坏了，你们答应过补偿，这次也照上次办吧。”助手查到上次确有批准记录，证明当时发生过一件事。客服还得查清当时的条件、今天的政策和本次的批准人。一次特批可以成为将来判断的案例，不能自动变成所有客户的待遇。</p>
+<h3>员工为什么愿意把经验留下来</h3>
+<p>员工花时间教会助手，公司少走了弯路，自己却多了一份填表考核，这样的安排很难持续。我建议记录谁发现问题、谁提出改法、谁验证、谁维护，把带教计入工作时间，允许贡献者核对和纠正记录。重复答疑减少后，让带教者也能腾出时间处理更有价值的工作。</p>
+<p>评价这项贡献时，可以看新人能否独立接住同类工作，也看原来那位师傅还要被追问多少次。上传了多少张知识卡，回答不了这两个问题。</p>
+<h2 id="team">七、公司在 AI 时代应该如何组建 AI 团队？</h2>
+<p>先分清楚老板说的“AI 团队”是哪一支。一支是把 AI 用到业务里的人，另一支是这些人调度的助手。前者要有人承担必要的职责，后者从一个只读助手就能开始。这里讨论的是应用已有 AI 的业务团队，不是从头训练基础模型的研发团队。</p>
+<h3>先给这支队伍一件能验收的工作</h3>
+<p>我会挑近期反复发生、能找到合格样本、出错时能在内部拦住的事。比如先做交期核对，要求它把能确认的事实和必须补查的条件列清楚。客户收到的答复依旧由人把关。</p>
+<div class="table" role="region" aria-label="
+" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">要有人负责的事</th>
+<th scope="col">可以由谁承担</th>
+<th scope="col">第一份可检查的成果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定目标，承担业务结果</td>
+<td>业务负责人</td>
+<td>什么算答复正确，谁能拍板，哪些情况必须停</td>
+</tr>
+<tr>
+<td>交代现场例外</td>
+<td>销售、仓管、跟单骨干</td>
+<td>正常单、库存已被占用的单和物流已截单的单，各自怎么处理</td>
+</tr>
+<tr>
+<td>把方法做进工具</td>
+<td>懂流程的运营或技术人员</td>
+<td>只读助手，能列证据、标明缺项，不能擅自改数据或联系客户</td>
+</tr>
+<tr>
+<td>独立验收</td>
+<td>没参与这次搭建的资深经办人或主管</td>
+<td>搭建者没见过的样本、事先确定的合格标准，以及误放和误拦记录</td>
+</tr>
+</tbody>
+</table></div>
+<p>四项职责不等于新增四个岗位。人手少时可以兼任，关键结果仍要有人独立检查。一人公司可以先用预先核好的样例和独立计算检查低风险任务。遇到需要专业复核的事项，另开一个 AI 对话窗口代替不了独立复核人。</p>
+<h3>第一周可以怎么试</h3>
+<p>周一，挑一笔旧单，记下原来怎么处理、用了多久、在哪里等。周二，跟经办人确认例外、限制和验收条件。周三，拿脱敏材料做一版只读样例。周四，换一批没见过的订单，让人和助手分别作答。周五，拿正确样例、失败记录和代价来决定：继续试、先改业务流程，还是停下。</p>
+<p>这是一周的试验安排，不是投产期限。资料不全、无权访问、判断标准没定，都应在试验结果中写明。</p>
+<h3>第一个人该招谁，什么时候单设部门</h3>
+<p>如果最近几次返工都因为销售说交货、物流理解成发货，先找能统一业务标准的人。标准很清楚，却天天靠人从不同系统抄数，优先补工程能力。几个部门都有演示，没人排先后、跟验收、管长期维护，就需要一位能组织业务落地的负责人。</p>
+<p>一个岗位试一件事，通常可以由业务负责人牵头。多个部门开始重复维护同一套身份、数据接入和测试工具时，再考虑由专门团队统一维护共用部分。交期能不能承诺，仍由业务岗位确认。</p>
+<p>外包也一样。服务商可以帮公司把系统接好。验收时，请服务商先退到旁边，由内部人员独立修改一条练习规则、处理一次例外、恢复旧版本。哪一步做不到，交接就还没完成。</p>
+<h3>到底要配几个智能体</h3>
+<ul>
+<li>只要把邮件整理成需求单，用一个助手就可以先试。</li>
+<li>规则明确、重复计算，用表格、公式或固定工作流更容易核查。</li>
+<li>一件事要跨天追踪、跨岗补证、换班接续，才值得评估长期岗位 Agent。已有工单系统能办好，就沿用它。</li>
+<li>多个助手确实要并行工作时，先指定谁汇总、谁解决冲突、谁验收。把审批全部堆给老板，新增助手可能只会把等待审批的队伍拉长。</li>
+</ul>
+<p>即使只有一个人经营，管理负担也不会自动消失。一天有 40 份报价，每份需要本人核 10 分钟，单是复核就要 6 小时 40 分钟。此时优先查明哪些检查可以用规则完成、哪类例外最费时间，比继续增加写报价的助手更有用。</p>
+<h2 id="metrics">八、岗位 Agent 要不要考核？AI 项目到底值不值？</h2>
+<p>我主张把岗位 Agent 本身列为考核对象。具体模型可以换掉，岗位却需要一套比模型更稳定的验收标准。否则都说“这个不好用，换一个”，换完也不知道改善在哪里。</p>
+<h3>先把四笔账分开</h3>
+<div class="table" role="region" aria-label="
+" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">评价对象</th>
+<th scope="col">该看什么</th>
+<th scope="col">不该怎样归因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工具或模型</td>
+<td>相同输入、权限和样本下的错误类型、用时与成本</td>
+<td>换了规则又换模型，把结果全记在模型上</td>
+</tr>
+<tr>
+<td>岗位 Agent 及其流程</td>
+<td>人工修正前的通过率、异常处理、跨岗响应、交接和越权</td>
+<td>人把错误全改了，就算系统每次都对</td>
+</tr>
+<tr>
+<td>在岗的人</td>
+<td>专业判断、例外处置、复核、改进和担责</td>
+<td>拦住错误的人反而因为返工被扣分</td>
+</tr>
+<tr>
+<td>公司</td>
+<td>客户等了多久、承诺能否兑现、维护成本、交接中断和实际损失</td>
+<td>用调用次数或单个部门的速度代替经营结果</td>
+</tr>
+</tbody>
+</table></div>
+<h3>四项岗位指标，防止考核把人和 AI 带偏</h3>
+<p>验收人先用业务标准标明哪类任务可以办、哪类必须升级。不能由被考核的助手自己决定哪些样本算进分母。</p>
+<ol>
+<li><strong>可办任务一次通过率</strong>＝未经人工修正、首次通过验收的可办任务数 ÷ 全部可办任务数。</li>
+<li><strong>应升级任务及时识别率</strong>＝按时识别并交给有权者的应升级任务数 ÷ 全部应升级任务数。</li>
+<li><strong>异常按期结清率</strong>＝本期到期异常中按时补证办结或由有权者批准结案的数量 ÷ 本期应结清异常总数。</li>
+<li><strong>严重错误和越权事件数</strong>单列。逐案记录影响、发现者、修复办法和复测结果，不用简单任务的高通过率抵消。</li>
+</ol>
+<p>例如，十个可直接办的样本、两个必须转人工的样本，全交给人处理。就算后两项都及时、正确地交给了有权的人，前十项的一次通过率仍然是 0/10。反过来，助手错把现存量当可售量，销售发现后拦住了，应该同时记录“流程漏检、人工复核有效、未向客户作出错误承诺”。</p>
+<p>分母为零时标“无此类样本”。记录任务量、难度、规则版本与人工介入位置。不同岗位可以补充交接恢复时间、首次有效响应时间和同类错误复发次数。不要直接把岗位得分换成员工绩效。</p>
+<h3>多加一组对照，才知道 AI 多做了什么</h3>
+<p>用难度相近、未见过的任务，分别试三种做法。假设验收标准相同，以下时长均含日常复核：</p>
+<div class="table" role="region" aria-label="
+" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">做法</th>
+<th scope="col" style="text-align: right;">每单人工用时（模拟）</th>
+<th scope="col">能说明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>按原办法处理</td>
+<td style="text-align: right;">30 分钟</td>
+<td>原流程的比较起点</td>
+</tr>
+<tr>
+<td>统一口径，加检查表</td>
+<td style="text-align: right;">18 分钟</td>
+<td>仅改善流程，少用 12 分钟</td>
+</tr>
+<tr>
+<td>保留同样的规则和检查表，再加 AI</td>
+<td style="text-align: right;">14 分钟</td>
+<td>与已有检查表相比，再少用 4 分钟</td>
+</tr>
+</tbody>
+</table></div>
+<p>这笔账要分两次看。跟原来相比，每单共少用 16 分钟；跟已经改好的流程相比，加入 AI 的这一步只多省了 4 分钟。还要把首次搭建、工具费、维护、返工、等待和错单损失算进去。人少花了时间，也要看客户是不是真的更早得到可靠答复。</p>
+<p>真实试点要事先固定合格条件，交替安排任务顺序，分开记录搭建期和日常运行期，跨多个业务周期再作判断。出现越权承诺、受限资料误用或关键结果无法解释，先停受影响的自动动作，由人接管。排查后用旧错和新题复测，再决定是否恢复。</p>
+<h2 id="testing">九、怎样检验个人与组织是否同时变强了？</h2>
+<p>我最关心的是，一次纠错为什么有时改变了人，有时只改变了表格。</p>
+<p>假如师傅亲自拦下错单，又亲自把每个例外改好，新人下次仍要找他。这说明师傅有本事，不能说明岗位已经学会；至于师傅自己比以前强了多少，还要看他下一次怎么做。另一种情况是公司把所有判断都写到了系统里，新人照着做，单子张张合格。哪天系统把“现存量”改成“可售量”，他却不知道原来的计算该停。公司可能进步了，个人未必进步。</p>
+<h3>两次换位检验</h3>
+<p><strong>第一试，留人换条件。</strong> 让原经办人去模拟另一家公司的任务。保留同等工具条件和合规的个人方法，提供完整的新规则，撤掉旧成品和示范答案。先看他会不会主动确认字段，能否在执行前说出哪些数字会变、哪些责任不变，再看结果。</p>
+<p><strong>第二试，留岗换人。</strong> 原公司保持口径、工具、任务难度和授权范围不变，换一位具备基本岗位能力的同事，接一笔尚待生产确认的加单。让他用自己的身份接续。不看私人记录、不借账号，检查能否找对依据、追到答复、在期限内交给有权人，并留下后续责任。</p>
+<p>如果前后都有相近难度的记录，且变化能在新题上重复出现，可以按下表判断下一步该改什么。</p>
+<div class="table" role="region" aria-label="
+" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">个人在新条件下的判断</th>
+<th scope="col">岗位换人后的接续</th>
+<th scope="col">暂时可以怎样解释</th>
+<th scope="col">下一步检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有改善</td>
+<td>有改善</td>
+<td>有双向生长的迹象</td>
+<td>再换一批任务，检查是否只对样题有效</td>
+</tr>
+<tr>
+<td>有改善</td>
+<td>未见改善</td>
+<td>判断方法可能还在个人手里</td>
+<td>把缺的依据、例外和交接节点补给岗位</td>
+</tr>
+<tr>
+<td>未见改善</td>
+<td>有改善</td>
+<td>流程更稳，个人尚未表现出迁移能力</td>
+<td>减少照抄答案，增加解释和反例练习</td>
+</tr>
+<tr>
+<td>未见改善</td>
+<td>未见改善</td>
+<td>即使当次提速，也没有测出持续积累</td>
+<td>查资料、带教、授权和测试设计，再决定保留哪些步骤</td>
+</tr>
+</tbody>
+</table></div>
+<p>一次通过只能说明当时能办。没有原先的水平可比较，就写“本次通过，尚不能判断增长”。如果换人时同时换了系统，或者新任务简单得多，就分不开各自的作用。原本已经做得很好，保持住也可能有价值，不必硬算成提升。</p>
+<h3>换一个岗位：两张总数一样的月报</h3>
+<p>我在课堂上用模拟订单讨论过，同一批数据为什么会得到不同答案。按下单月复盘销售和按完成月统计交付，回答的是不同问题。11 月下单、12 月完成的一笔业务，应该先看报表用途再决定归哪一月。即使每个人都按同一口径算，也还会有另一种错。</p>
+<p>试着把同一渠道两笔不同订单的服务费对调。两笔之和不变，渠道合计、公司合计和净利润都可以一模一样。若只看到汇总页，两张报表无从分辨。要回到订单编号、计费基数和适用费率逐笔核对。这是一道模拟反例，不是企业错账记录。</p>
+<p>个人能不能想到要查明细，是第一项检验。把对调过的错表交给下一个人，现有校验流程能不能检出两笔错误，是第二项检验。如果只是保存了上次正确的净利润，新数据一来，谁也得不到帮助。</p>
+<h3>一张可以直接拿去试的记录单</h3>
+<p>选一件本来就要办的工作，先记下目标、原来的水平、本轮变化和合格条件，做完再补齐证据、改进和复测结果。每轮尽量只变一个条件。</p>
+<div class="table" role="region" aria-label="
+" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">记录项</th>
+<th scope="col">填写内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务目标</td>
+<td>谁需要这个结果？拿到以后要做哪个决定？</td>
+</tr>
+<tr>
+<td>原来水平</td>
+<td>用什么办法？合格要多久？错过什么？经常要问谁？</td>
+</tr>
+<tr>
+<td>本轮变化</td>
+<td>换数据、换规则、换人、换工具，还是只增加一个检查步骤？</td>
+</tr>
+<tr>
+<td>合格条件</td>
+<td>应该做对什么？遇到什么必须停？谁独立验收？</td>
+</tr>
+<tr>
+<td>过程证据</td>
+<td>输入、规则版本、原始输出、人工修正、审批和实际结果分别在哪里？</td>
+</tr>
+<tr>
+<td>两边各留下什么</td>
+<td>个人学会识别哪个条件？岗位改了哪条规则、哪项检查或哪份未结记录？</td>
+</tr>
+<tr>
+<td>复测</td>
+<td>下次由谁拿什么新题复查？出现什么结果就撤回改动或缩小适用范围？</td>
+</tr>
+</tbody>
+</table></div>
+<p>还可以补做三项检查：同样的规则换一批数据，检验流程能否复用；给一个外观相似、实际不适用的例外，检验知识会不会被误用；撤销一次权限再发起请求，检验授权有没有真正失效。最后一项须在获准的测试环境中完成。纸面推演只能检验设计，不能证明系统已经拦得住。</p>
+<h2 id="method">十、道、法、术、器：换了工具以后还剩什么？</h2>
+<p>拿交期核对这件事来说，我会从四个层次解释它。</p>
+<div class="table" role="region" aria-label="
+" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">层次</th>
+<th scope="col">要回答的问题</th>
+<th scope="col">在这笔加单里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>道</td>
+<td>为什么做，谁应当担责？</td>
+<td>客户要据此安排自己的业务，作出承诺的人必须有把握兑现</td>
+</tr>
+<tr>
+<td>法</td>
+<td>换了人或工具，哪些安排还要保留？</td>
+<td>先核实可用量和送达时间，再由有权人确认；异常有去向，承诺有人跟</td>
+</tr>
+<tr>
+<td>术</td>
+<td>经办人具体怎样做？</td>
+<td>五步交代、五项验收、交接单、库存反例、逐项核对的 Skill</td>
+</tr>
+<tr>
+<td>器</td>
+<td>今天用什么实现？</td>
+<td>模型、表格、库存系统、连接器和企业现有的协作工具</td>
+</tr>
+</tbody>
+</table></div>
+<p>规定“每次对外答复前都要复核依据”，属于法。把复核步骤做成一份同事能照着执行的操作方法，属于术。模型、软件和脚本则是执行时用的器。上课可以先演示工具，企业决定要不要做这件事时，我会先问：谁要拿这个结果去做什么决定？</p>
+<h2 id="research">十一、这套理论与已有研究、实践有什么关系？</h2>
+<p>我的出发点是把个人成长、岗位接续和跨岗授权放在同一件工作里检查。关于人如何学习、组织怎样留住经验、企业如何使用智能体，已经有不少相关研究和实践。以下材料分别回答不同的问题，不能合起来当作这套理论已经得到验证。</p>
+<h3>交付质量和人的学习</h3>
+<p>David Autor 等人的 <a href="https://www.nber.org/papers/w35720">NBER 工作论文 35720</a>（2026 年 9 月，10 月修订）报告了一项涉及 133 名专利律师的三个月随机对照试验。使用 AI 辅助时，起草质量提高；之后在不使用 AI 的判断任务中，初级律师组平均未显示同样的进步，资深律师组则有改善。这个结果提示我们分开测量当次表现与学习。专利工作不能代表所有职业，撤掉 AI 也不同于保留工具、换一套业务规则。</p>
+<p><a href="https://zapier.com/blog/raising-ai-fluency-bar-in-hiring/">Zapier 公开的招聘评价方法</a>要求候选人用具体例子说明自己怎样运用 AI 改进工作。我进一步建议，在原有作品之外，临时改变一条条件，看候选人是否知道原办法哪里会失效。这个建议仍须按具体岗位验证。</p>
+<h3>组织为什么能留住做法，又为什么需要改变</h3>
+<p>Rao 与 Argote 在<a href="https://doi.org/10.1057/palgrave.emr.1500057">关于人员更替和组织结构的研究</a>中讨论了组织结构如何保存知识、缓冲人员变化的影响。Feldman 与 Pentland 在<a href="https://doi.org/10.2307/3556620">组织惯例研究</a>中分析了稳定的工作惯例怎样在一次次实际执行中发生改变。两者都提醒我们，已有的分工和流程本身就可能产生价值。判断岗位 Agent 多做了什么，得保留“只有好流程、没有新增助手”的对照。</p>
+<p>服务创新联盟的 <a href="https://library.serviceinnovation.org/KCS/KCS_v6/KCS_v6_Practices_Guide/030/030">KCS v6 工作方法</a>把知识的使用和复核放在解决问题的过程中。AKGS 在此关心的一个具体问题是：个人形成的判断方法与公司生效的规则各留在哪里，下次碰到相似但不同的事，能不能识别例外。</p>
+<h3>企业已经在尝试怎样的分工</h3>
+<p><a href="https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization">微软 2026 年工作趋势报告</a>讨论了个人运用 AI 的能力和组织支持之间的差距。国内也有相近的实践表述。2026 年 5 月，<a href="https://www.news.cn/tech/20260518/80ecfabb39544deca729af1e83600780/c.html">新华网对酷开企业 AI 操作系统的报道</a>已经提到企业、岗位、个人、任务四类智能体。随后，<a href="https://finance.sina.com.cn/jjxw/2026-06-30/doc-inifehke3497389.shtml">中国经济网对王志国的专访（新浪财经转载）</a>谈到个人能力与企业岗位绑定的安排。</p>
+<p>因此，我不把智能体分类、人岗分离或经验复用本身说成首创。企业发布和访谈也不能替代成效评估。我希望继续验证的是：对同一项业务，同时追踪个人能否迁移、岗位能否接续、组织能否少犯同样的错，会不会帮助我们更准确地决定该培养人、改流程，还是增加 AI 工具。</p>
+<h2 id="limits">十二、理论边界与待验证的判断</h2>
+<h3>哪些是框架定义，哪些仍是预测</h3>
+<p>框架把个人、公司和知识生长分成三个系统，由 A2A 说明授权协同；岗位职责与任职人员可以分开管理，人承担最终判断、授权、验收和责任。两张图、四项组队职责、五步交代、五项验收和两次换位检验，是把这些想法用于具体工作的建议做法，企业可以调整。</p>
+<p>有三项判断需要更多证据：</p>
+<div class="table" role="region" aria-label="
+" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">有待检验的判断</th>
+<th scope="col">看什么变化</th>
+<th scope="col">什么时候要缩小主张</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>招聘会更看重候选人整套 PAPS 的表现</td>
+<td>同类岗位中，实操与换条件题能否帮助预测入职后的独立交付</td>
+<td>如果只能预测熟悉工具下的表现，就不能当作岗位能力标准</td>
+</tr>
+<tr>
+<td>对需要持续交接的职责，岗位 Agent 可能成为比具体任职者更稳定的工作单元</td>
+<td>同等规则和权限下，换人后恢复所需时间、对前任的依赖、积压与失误</td>
+<td>如果现有工单和清单已经同样有效，或维护负担更重，就不必新增 Agent</td>
+</tr>
+<tr>
+<td>受控的知识复用有机会让个人和组织同时进步</td>
+<td>个人面对新条件会判断，岗位换人能接续，旧错减少且没有更多误拦</td>
+<td>如果一方进步、另一方退步，或者换题就失效，只能报告局部效果</td>
+</tr>
+</tbody>
+</table></div>
+<p>一次性、低风险、几乎不需要交接的事情，做到当次合格就够了。对涉及关系、信任、创造性选择和隐性判断的工作，留下记录有帮助，仍需要带教和当面沟通。个人与公司各自能保留哪些资产、各行业允许自动处理到哪一步、岗位指标怎样公平用于人员评价、跨平台授权能否可靠撤销，都要另行确认或实测。</p>
+<h3>回到周三下午的那张单</h3>
+<p>如果我是销售，我希望自己离开这家公司以后，再碰到一个看起来很确定的库存数字，仍然记得多问一句：“这个数已经扣过什么？”</p>
+<p>如果我是老板，我希望销售换班以后，接班人打开这张单，就知道客户要的是周五到货、仓库确认到了哪一步、哪班车还赶得上，以及最迟什么时候得给客户回话。</p>
+<p>至于这家工厂周五到底能不能交齐，现在还不能下结论。缺生产和物流的确认。这正是我希望一个合格的 AI 生产系统能够保留的判断。</p>
+<h2 id="version">术语与版本</h2>
+<p>PAPS 正式指个人 AI 生产系统（Personal AI Production System，英文暂译）。CAPS 暂指公司 AI 生产系统（Company AI Production System），AKGS 暂指无感知识生长系统（Ambient Knowledge Growth System，简称可用“知生系统”）。这些英文名称沿用工作译法，未作全球唯一性认定。A2A 在本文中特指 Agent 授权协同机制。</p>
+<div class="table" role="region" aria-label="
+" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">版本</th>
+<th scope="col">整理日期</th>
+<th scope="col">内容与状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V0.1</td>
+<td>2026-11-27</td>
+<td>初次系统整理，确定三个系统、授权协同机制及人的责任边界</td>
+</tr>
+<tr>
+<td>V0.2</td>
+<td>2026-12-12</td>
+<td>课堂融合讨论稿，提出分别检验当次交付、个人迁移和岗位接续</td>
+</tr>
+<tr>
+<td>V0.3</td>
+<td>2026-12-13</td>
+<td>公开版。结合 36 问重写组织架构、个人优势和团队建设，补充角色分工、反例、对照与检验办法</td>
+</tr>
+</tbody>
+</table></div>
+<p>理论提出者为刘向（大向）。本版文字由 AI 辅助整理。</p>
+</article>
+<aside aria-label="章节导航"><strong>阅读目录</strong>
+<a href="#abstract">摘要</a>
+<a href="#order">01　加单案例</a>
+<a href="#framework">02　框架与概念</a>
+<a href="#paps">03　个人的优势</a>
+<a href="#caps">04　未来的公司架构</a>
+<a href="#a2a">05　岗位授权与老板决策</a>
+<a href="#akgs">06　纠错与知识复用</a>
+<a href="#team">07　组建 AI 团队</a>
+<a href="#metrics">08　考核与投入回报</a>
+<a href="#testing">09　两次换位检验</a>
+<a href="#method">10　道、法、术、器</a>
+<a href="#research">11　研究与实践</a>
+<a href="#limits">12　理论边界</a>
+<a href="#version">术语与版本</a>
+<a href="#top">回到开头 ↑</a></aside>
+</div></main>
+<footer><a href="https://github.com/liuxiang8013-star/daxiang-ai-production-system/blob/74c7a1d9ecf2af2ecf26e2e7e71e34d66ca2f3b7/README.md">GitHub · V0.3 原文 ↗</a><a href="https://lqy-ai.com/editorial-policy">内容与纠错政策</a><a href="#top">回到开头 ↑</a></footer>
+</body>
+</html>

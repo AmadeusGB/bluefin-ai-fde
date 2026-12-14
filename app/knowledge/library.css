@@ -1,0 +1,365 @@
+/* finesse · register=brand · A=midnight+ice-blue · C=searchable index */
+.knowledge-library {
+  width: min(calc(100% - 2 * var(--bf-pad)), 1240px);
+  margin-inline: auto;
+  color: var(--bf-ink);
+  padding-top: clamp(28px, 3.6vw, 54px);
+}
+
+.library-intro {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  justify-content: space-between;
+}
+
+.library-intro h1 {
+  font-size: clamp(34px, 4.3vw, 64px);
+  font-weight: 680;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.library-intro p {
+  margin-top: 14px;
+  color: var(--bf-muted);
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.library-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 6px 0 18px;
+  border: 1px solid #a2d7ff50;
+  border-radius: 18px;
+  color: var(--bf-accent);
+  background: #0d1b2e;
+  width: min(40%, 425px);
+}
+
+.library-search:focus-within {
+  border-color: var(--bf-accent);
+  box-shadow: 0 0 0 4px #8ad6ff21;
+}
+
+.library-search input {
+  appearance: none;
+  min-width: 0;
+  flex: 1;
+  font-size: 17px;
+  line-height: 1.5;
+  min-height: 56px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  outline: none;
+}
+
+.library-search input::placeholder {
+  color: #a8bfd6;
+}
+
+.library-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.library-search button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.library-topics {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: clamp(24px, 3.2vw, 42px);
+}
+
+.library-topics button,
+.library-empty button {
+  padding: 8px clamp(13px, 1.45vw, 21px);
+  border-radius: 100px;
+  font-size: 16px;
+  line-height: 1.4;
+  min-height: 44px;
+  border: 1px solid var(--bf-line);
+  background: #0a1525;
+  color: #d3e3f4;
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    border-color 0.18s;
+}
+
+.library-topics button[aria-pressed='true'],
+.library-empty button {
+  color: #061323;
+  background: var(--bf-accent);
+  font-weight: 600;
+}
+
+.library-topics button[aria-pressed='false']:hover {
+  background: #142a42;
+  border-color: #8ad6ff85;
+}
+
+.library-status,
+.library-end {
+  display: flex;
+  gap: 6px 18px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.library-status {
+  margin: 8px 0;
+  color: var(--bf-muted);
+  min-height: 44px;
+  font-size: 15px;
+}
+
+.library-status button,
+.library-end a {
+  color: var(--bf-accent);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.library-status button:hover,
+.library-end a:hover {
+  color: white;
+}
+
+.library-feature {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(24px, 3vw, 44px);
+  background: #0b1a2e;
+  border-radius: 24px;
+  border: 1px solid #9aceff42;
+  margin-bottom: 22px;
+}
+
+.library-feature::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 27%;
+  background:
+    linear-gradient(
+      90deg,
+      #0b1a2e,
+      #0b1a2ef5 14%,
+      #0b1a2edb 34%,
+      #0b1a2e10 76%
+    ),
+    url('/world/enterprise-factory-ecommerce-v1.webp') center 25% / cover;
+  transition: transform 0.5s ease;
+  transform-origin: left;
+}
+
+.library-feature:hover::before {
+  transform: scale(1.025);
+}
+
+.library-feature span,
+.library-entry span {
+  color: var(--bf-accent);
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.6;
+}
+
+.library-feature h2 {
+  margin: 14px 0 10px;
+  font-size: clamp(25px, 2.9vw, 42px);
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.library-feature p {
+  max-width: min(55%, 32em);
+  font-size: clamp(16px, 1.35vw, 18px);
+  color: #d1e2f6;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.library-feature strong {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 22px;
+  font-weight: 600;
+  color: var(--bf-accent);
+  font-size: 17px;
+}
+
+.library-entry {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr) minmax(0, 1.2fr) 24px;
+  align-items: center;
+  padding: 24px 14px;
+  gap: clamp(15px, 2vw, 36px);
+  border-top: 1px solid var(--bf-line);
+  transition: background-color 0.2s ease;
+}
+
+.library-entry h2,
+.library-empty h2 {
+  font-size: clamp(19px, 1.66vw, 23px);
+  line-height: 1.5;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.library-entry p,
+.library-empty p {
+  font-size: clamp(16px, 1.27vw, 17px);
+  line-height: 1.8;
+  color: var(--bf-muted);
+  text-wrap: pretty;
+}
+
+.library-entry svg,
+.library-feature svg {
+  transition: transform 0.2s ease;
+  color: var(--bf-accent);
+}
+
+.library-entry:is(:hover, :focus-visible) {
+  background-color: #0e1b2c;
+}
+
+.library-entry:is(:hover, :focus-visible) h2 {
+  color: var(--bf-accent);
+}
+
+.library-entry:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.library-feature:hover svg {
+  transform: translateX(4px);
+}
+
+.library-empty {
+  text-align: center;
+  padding-block: 48px;
+}
+
+.library-empty p {
+  margin: 12px 0 20px;
+}
+
+.library-end {
+  margin-top: 16px;
+  border-top: 1px solid var(--bf-line);
+  padding-block: 18px;
+}
+
+@media (max-width: 1080px) {
+  .library-topics {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .library-entry {
+    grid-template-columns: 6em 1fr 24px;
+    row-gap: 8px;
+    padding-inline: 4px;
+  }
+
+  .library-entry p {
+    grid-column: 2;
+  }
+
+  .library-entry svg {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .library-intro {
+    display: block;
+  }
+
+  .library-search {
+    width: 100%;
+    margin-top: 18px;
+  }
+
+  .library-search input {
+    font-size: 16px;
+    min-height: 50px;
+  }
+
+  .library-topics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 16px;
+  }
+
+  .library-topics button {
+    padding-inline: 2px;
+    font-size: clamp(15px, 4.25vw, 16px);
+  }
+
+  .library-feature {
+    padding: 22px 18px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+
+  .library-feature::before {
+    inset: 0;
+    background:
+      linear-gradient(90deg, #0b1a2ef5, #0b1a2eab),
+      linear-gradient(0deg, #0b1a2e, transparent 76%),
+      url('/world/enterprise-factory-ecommerce-v1.webp') center top / cover;
+  }
+
+  .library-feature h2 {
+    font-size: clamp(21px, 6.3vw, 28px);
+  }
+
+  .library-feature p {
+    max-width: 32em;
+  }
+
+  .library-feature strong {
+    margin-top: 16px;
+  }
+
+  .library-entry {
+    grid-template-columns: minmax(0, 1fr) 24px;
+    padding: 20px 0;
+    gap: 7px;
+  }
+
+  .library-entry :is(h2, p) {
+    grid-column: 1 / -1;
+  }
+
+  .library-entry svg {
+    grid-column: 2;
+  }
+}
+
+@media (scripting: none), print {
+  .library-search,
+  .library-topics {
+    display: none;
+  }
+}

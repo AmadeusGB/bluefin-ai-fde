@@ -1,12 +1,13 @@
-import { breadcrumbList, StructuredData } from "@/components/structured-data";
+import { breadcrumbList, StructuredData } from '@/components/structured-data';
 import { absoluteUrl, organizationId } from '@/lib/knowledge-graph';
+import { siteContent } from '@/lib/site-content';
 
 export function ArticleMeta({
   title,
   description,
   path,
-  date = "2026-09-01",
-  status = "方法文章",
+  date,
+  status = '方法文章',
 }: {
   title: string;
   description: string;
@@ -14,28 +15,29 @@ export function ArticleMeta({
   date?: string;
   status?: string;
 }) {
-  const section = path.startsWith("/knowledge/")
-    ? { name: "FDE 知识库", path: "/knowledge" }
-    : path.startsWith("/evidence/")
-      ? { name: "案例与证据", path: "/evidence" }
+  const updatedAt =
+    date ?? siteContent.find((item) => item.path === path)?.updatedAt;
+  const section = path.startsWith('/knowledge/')
+    ? { name: 'AI 实战知识库', path: '/knowledge' }
+    : path.startsWith('/evidence/')
+      ? { name: '案例与证据', path: '/evidence' }
       : null;
   const schema = {
-    "@context": "https://schema.org",
-    "@graph": [
+    '@context': 'https://schema.org',
+    '@graph': [
       {
-        "@type": "Article",
-        "@id": `${absoluteUrl(path)}#article`,
+        '@type': 'Article',
+        '@id': `${absoluteUrl(path)}#article`,
         headline: title,
         description,
-        datePublished: date,
-        dateModified: date,
-        inLanguage: "zh-CN",
+        dateModified: updatedAt,
+        inLanguage: 'zh-CN',
         mainEntityOfPage: absoluteUrl(path),
-        author: { "@id": organizationId },
-        publisher: { "@id": organizationId },
+        author: { '@id': organizationId },
+        publisher: { '@id': organizationId },
       },
       breadcrumbList([
-        { name: "首页", path: "/" },
+        { name: '首页', path: '/' },
         ...(section ? [section] : []),
         { name: title, path },
       ]),
@@ -43,11 +45,19 @@ export function ArticleMeta({
   };
   return (
     <>
-      <div className="border-y border-foreground/10 bg-white px-5 py-4 text-sm lg:px-10">
-        <div className="mx-auto flex max-w-[1500px] flex-wrap gap-x-8 gap-y-2 text-muted-foreground">
-          <span>作者：<strong className="text-foreground">蓝旗鱼 AI FDE 研究与交付团队</strong></span>
-          <span>事实核验：{date}</span>
-          <span>证据状态：{status}</span>
+      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-7 gap-y-2 px-5 py-5 text-base text-[#bbccdf]">
+        {section && (
+          <a
+            href={section.path}
+            className="inline-flex min-h-11 items-center text-primary"
+          >
+            ← 返回{section.name}
+          </a>
+        )}
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <span>蓝旗鱼 AI FDE 研究与交付团队</span>
+          {updatedAt && <time dateTime={updatedAt}>更新于 {updatedAt}</time>}
+          <span>{status}</span>
         </div>
       </div>
       <StructuredData data={schema} />

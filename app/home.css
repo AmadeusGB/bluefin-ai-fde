@@ -1,0 +1,613 @@
+/* finesse · register=brand · A=midnight+ice-blue · B=FangYuan · C=editorial mosaic · D=interactive swimming marlin · E=3D models and original photos */
+.bf-home {
+  background: #060b14;
+}
+.bf-home .world-main {
+  max-width: none;
+  padding: 0;
+  color: var(--bf-ink);
+}
+.bf-home .bf-wrap {
+  width: min(calc(100% - 2 * var(--bf-pad)), 1240px);
+  margin-inline: auto;
+}
+.bf-hero {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(64px, 6vw, 108px) clamp(80px, 7.5vw, 132px);
+}
+.tide,
+.tide::before {
+  inset: 0;
+  position: absolute;
+  pointer-events: none;
+}
+.tide {
+  top: -110px;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 72% 44%, #153979, transparent 44%), #060b14;
+}
+.tide-water {
+  object-fit: cover;
+  object-position: 75% 64%;
+  mix-blend-mode: screen;
+  opacity: 0.76;
+}
+.tide::before {
+  content: '';
+  z-index: 1;
+  background:
+    linear-gradient(90deg, #060b14fa 4%, #060b1499 37%, transparent 70%),
+    linear-gradient(0deg, #060b14, transparent 22%, transparent 65%, #060b14a3);
+}
+.bf-location {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  font-weight: 560;
+  letter-spacing: 0.12em;
+  color: var(--bf-accent);
+}
+.bf-location span {
+  width: 34px;
+  height: 1px;
+  background: #8ad6ff7a;
+}
+.bf-hero h1 {
+  margin: 22px 0 20px;
+  font-size: clamp(52px, 5.55vw, 88px);
+  line-height: 1.18;
+  letter-spacing: -0.027em;
+  font-weight: 700;
+}
+.bf-hero h1 em {
+  font-style: normal;
+  color: #92d7ff;
+}
+.bf-intro {
+  font-size: clamp(17px, 1.32vw, 19px);
+  line-height: 1.86;
+  color: #c8d7eb;
+  max-width: 57%;
+  text-wrap: pretty;
+}
+.bf-actions,
+.bf-actions > :is(a, button),
+.bf-section-line a,
+.bf-faq details a,
+.bf-theory span,
+.bf-album span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.bf-actions {
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+.bf-actions > :is(a, button) {
+  white-space: nowrap;
+  justify-content: center;
+  min-height: 54px;
+  padding-inline: 24px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 17px;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.bf-actions .bf-button {
+  color: #04172d;
+  background: var(--bf-accent);
+}
+.bf-actions .gateway-secondary-action {
+  border: 1px solid #a9d5ff52;
+  background: #0e213a9c;
+  color: var(--bf-ink);
+}
+.bf-actions > :is(a, button):hover {
+  transform: translateY(-2px);
+}
+.bf-actions .bf-button:hover {
+  background: #baebff;
+}
+.bf-actions .gateway-secondary-action:hover {
+  background: #1b3552;
+}
+.bf-offers {
+  scroll-margin-top: 28px;
+  padding-top: 10px;
+}
+.bf-block {
+  margin-top: clamp(74px, 8vw, 124px);
+}
+.bf-section-line,
+.bf-offer-caption h3,
+.bf-faq summary,
+.bf-outro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.bf-section-line {
+  margin-bottom: 28px;
+}
+.bf-section-line h2,
+.bf-outro h2 {
+  font-weight: 650;
+  font-size: clamp(28px, 2.8vw, 42px);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.bf-section-line a,
+.bf-faq details a,
+.bf-theory span {
+  min-height: 44px;
+  color: var(--bf-accent);
+  font-size: 17px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+.bf-section-line a:hover,
+.bf-faq details a:hover,
+.bf-theory:hover span {
+  color: #e2f6ff;
+}
+.bf-mosaic {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 22px;
+}
+.bf-mosaic a {
+  grid-column: span 5;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #0d1929;
+  border: 1px solid var(--bf-line);
+  transition:
+    border-color 0.24s,
+    background 0.24s;
+}
+.bf-mosaic a:is(:first-child, :last-child) {
+  grid-column: span 7;
+}
+.bf-photo {
+  position: relative;
+  height: clamp(208px, 20vw, 306px);
+  overflow: hidden;
+}
+.bf-photo img,
+.bf-album img {
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.75, 0.35, 1);
+}
+.bf-mosaic a:first-child img {
+  object-position: 50% 4%;
+}
+.bf-mosaic a:nth-child(3) img {
+  object-position: 53% 41%;
+}
+.bf-offer-caption {
+  padding: 24px 28px 28px;
+}
+.bf-offer-caption h3,
+.bf-stories h3 {
+  font-size: clamp(22px, 1.8vw, 28px);
+  line-height: 1.4;
+  font-weight: 620;
+}
+.bf-offer-caption svg,
+.bf-stories svg,
+.bf-people svg,
+.bf-faq summary svg {
+  flex-shrink: 0;
+  color: var(--bf-accent);
+  transition: transform 0.24s;
+}
+.bf-offer-caption p,
+.bf-team-intro,
+.bf-faq details p,
+.bf-outro p {
+  font-size: 17px;
+  line-height: 1.78;
+  color: var(--bf-muted);
+  margin-top: 10px;
+  text-wrap: pretty;
+}
+.bf-events,
+.bf-theory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.bf-events {
+  gap: clamp(24px, 4vw, 66px);
+}
+.bf-album {
+  position: relative;
+  min-height: 330px;
+  overflow: hidden;
+  border-radius: 26px;
+}
+.bf-album span {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  padding: 12px 18px;
+  border-radius: 99px;
+  background: #041126e8;
+  font-size: 16px;
+}
+.bf-stories {
+  display: grid;
+  border-top: 1px solid var(--bf-line);
+}
+.bf-stories a {
+  border-bottom: 1px solid var(--bf-line);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 23px 30px 23px 0;
+  gap: 10px;
+}
+.bf-stories p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--bf-muted);
+}
+.bf-stories p:first-child {
+  color: var(--bf-accent);
+  font-variant-numeric: tabular-nums;
+}
+.bf-stories svg {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  margin-top: -11px;
+}
+.bf-theory {
+  overflow: hidden;
+  position: relative;
+  align-items: center;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #132842, #071329);
+  border: 1px solid #9ec8ff33;
+}
+.bf-theory > div {
+  padding: clamp(26px, 4vw, 65px);
+}
+.bf-theory > img {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  inset: 0 0 0 auto;
+  max-width: 44%;
+  object-fit: cover;
+  object-position: 50% 39%;
+  mask-image: linear-gradient(90deg, transparent, #eff6ff 38%);
+}
+.bf-theory p {
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.75;
+  color: #c6d9f1;
+}
+.bf-theory p:first-child {
+  color: var(--bf-accent);
+  font-size: 16px;
+}
+.bf-theory h3 {
+  margin: 14px 0 24px;
+  font-size: clamp(24px, 2.25vw, 36px);
+  font-weight: 650;
+  line-height: 1.45;
+}
+.bf-theory span {
+  margin-top: 20px;
+}
+.bf-people {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--bf-line);
+  margin-top: 28px;
+  gap: 32px;
+}
+.bf-people a {
+  display: flex;
+  align-items: center;
+  padding: 28px 0;
+  gap: 18px;
+}
+.bf-people h3 {
+  font-size: 23px;
+  font-weight: 630;
+}
+.bf-people p {
+  line-height: 1.65;
+  color: var(--bf-muted);
+  margin-top: 6px;
+}
+.bf-people img {
+  width: clamp(68px, 6vw, 88px);
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+.bf-people svg {
+  margin-left: auto;
+}
+.bf-faq {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 4vw;
+  align-items: start;
+}
+.bf-faq .bf-section-line {
+  display: grid;
+}
+.bf-faq details {
+  border-bottom: 1px solid var(--bf-line);
+  padding-block: 10px;
+}
+.bf-faq summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(18px, 1.55vw, 22px);
+  font-weight: 560;
+  min-height: 62px;
+  line-height: 1.55;
+  padding-block: 9px;
+}
+.bf-faq summary::-webkit-details-marker {
+  display: none;
+}
+.bf-faq details[open] summary svg {
+  transform: rotate(45deg);
+}
+.bf-faq details a {
+  margin: 6px 0 12px;
+}
+.bf-outro {
+  margin: clamp(64px, 7vw, 116px) 0;
+  border-radius: 30px;
+  padding: clamp(30px, 4vw, 60px);
+  background:
+    linear-gradient(90deg, #0f223e 12%, #0a1831cf),
+    url('/world/ocean-night.webp') bottom center / cover;
+}
+.bf-outro .bf-actions {
+  margin: 0;
+  gap: 8px;
+}
+.bf-outro .bf-actions a:last-child {
+  padding-inline: 14px;
+}
+@media (hover: hover) {
+  .bf-mosaic a:hover {
+    border-color: #8ad6ff80;
+    background: #10243a;
+  }
+  :is(.bf-mosaic a, .bf-album):hover img {
+    transform: scale(1.035);
+  }
+  :is(.bf-mosaic a, .bf-people a, .bf-stories a):hover svg {
+    transform: translate(2px, -2px);
+  }
+  :is(.bf-stories a, .bf-people a):hover h3,
+  .bf-faq summary:hover {
+    color: var(--bf-accent);
+  }
+}
+@media (max-width: 1050px) {
+  .bf-people {
+    gap: 18px;
+  }
+  .bf-people a {
+    gap: 12px;
+  }
+  .bf-people p {
+    font-size: 15px;
+  }
+  .bf-people svg {
+    display: none;
+  }
+  .bf-outro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .bf-intro br {
+    display: none;
+  }
+  .bf-offer-caption {
+    padding: 22px;
+  }
+  .bf-mosaic a,
+  .bf-mosaic a:is(:first-child, :last-child) {
+    grid-column: span 6;
+  }
+}
+@media (max-width: 860px) {
+  .bf-events,
+  .bf-faq {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .bf-album {
+    min-height: 0;
+    aspect-ratio: 1.7;
+  }
+  .bf-faq .bf-section-line {
+    display: flex;
+    margin-bottom: 8px;
+  }
+  .bf-people {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .bf-people a {
+    padding: 20px 0;
+    gap: 20px;
+  }
+  .bf-people a + a {
+    border-top: 1px solid var(--bf-line);
+  }
+  .bf-people svg {
+    display: block;
+  }
+  .bf-theory > div {
+    padding: 24px;
+  }
+}
+@media (max-width: 740px) {
+  .bf-hero {
+    padding: 44px 0 32px;
+  }
+  .bf-hero h1 {
+    font-size: clamp(36px, 8.1vw, 52px);
+    margin: 16px 0 20px;
+    line-height: 1.22;
+  }
+  .bf-intro {
+    max-width: 33em;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  .bf-location {
+    font-size: 14px;
+  }
+  .tide {
+    top: -78px;
+  }
+  .tide-water {
+    object-position: 74% 50%;
+  }
+  .tide::before {
+    background: linear-gradient(
+      0deg,
+      #060b14 2%,
+      #060b14e0 39%,
+      #060b145c 74%,
+      #060b1477
+    );
+  }
+  .bf-actions {
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .bf-actions > :is(a, button) {
+    min-height: 50px;
+    font-size: 16px;
+    padding-inline: 16px;
+    gap: 7px;
+  }
+  .bf-section-line {
+    margin-bottom: 18px;
+    gap: 6px;
+  }
+  .bf-section-line h2 {
+    font-size: clamp(22px, 5.9vw, 30px);
+  }
+  .bf-section-line a,
+  .bf-faq details a {
+    gap: 4px;
+    font-size: 15px;
+  }
+  .bf-offers {
+    padding-top: 22px;
+  }
+  .bf-mosaic,
+  .bf-theory {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .bf-mosaic a,
+  .bf-mosaic a:is(:first-child, :last-child) {
+    grid-column: auto;
+    border-radius: 22px;
+  }
+  .bf-photo {
+    height: auto;
+    aspect-ratio: 1.9;
+  }
+  .bf-offer-caption {
+    padding: 20px;
+  }
+  .bf-offer-caption p,
+  .bf-team-intro,
+  .bf-faq details p,
+  .bf-outro p {
+    font-size: 16px;
+  }
+  .bf-block {
+    margin-top: 60px;
+  }
+  .bf-album span {
+    bottom: 10px;
+    left: 10px;
+    font-size: 14px;
+    padding: 9px 14px;
+  }
+  .bf-theory {
+    gap: 0;
+    border-radius: 22px;
+  }
+  .bf-theory > img {
+    position: static;
+    grid-row: 1;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1.6;
+    object-position: 50% 35%;
+    mask-image: linear-gradient(0deg, transparent, #eff6ff 28%);
+  }
+  .bf-theory > div {
+    padding: 16px 20px 20px;
+  }
+  .bf-theory h3 {
+    margin: 10px 0 12px;
+  }
+  .bf-theory span {
+    margin-top: 10px;
+  }
+  .bf-outro {
+    padding: 26px 20px;
+    border-radius: 22px;
+  }
+  .bf-outro h2 {
+    font-size: 25px;
+  }
+  .bf-outro .bf-actions a:last-child {
+    padding: 0;
+  }
+}
+@media (max-width: 390px) {
+  .bf-hero h1 {
+    font-size: clamp(32px, 9vw, 35px);
+  }
+  .bf-actions > :is(a, button) {
+    padding-inline: 12px;
+    font-size: 15px;
+  }
+  .bf-actions .gateway-secondary-action svg {
+    display: none;
+  }
+  .bf-offers .bf-section-line a svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bf-home :is(.bf-mosaic a, .bf-album):hover img,
+  .bf-home .bf-actions > :is(a, button):hover {
+    transform: none;
+  }
+}

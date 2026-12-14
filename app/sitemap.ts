@@ -1,10 +1,13 @@
 import type { MetadataRoute } from 'next';
 import { absoluteUrl } from '@/lib/knowledge-graph';
-import { siteContent, siteContentUpdatedAt } from '@/lib/site-content';
+import { siteContent } from '@/lib/site-content';
 
-export default function sitemap():MetadataRoute.Sitemap {
-  return siteContent.map((item,index)=>{
-    const priority=index===0?1:(item.kind==='知识'||item.kind==='研究')?0.85:0.8;
-    return {url:absoluteUrl(item.path),lastModified:new Date(siteContentUpdatedAt),changeFrequency:index===0?'weekly':'monthly',priority};
-  });
+export default function sitemap(): MetadataRoute.Sitemap {
+  if (process.env.PREVIEW_MODE === 'true') return [];
+
+  return siteContent.map((item) => ({
+    url: absoluteUrl(item.path),
+    // Omit unknown dates instead of dating every page to the last release.
+    ...(item.updatedAt && { lastModified: item.updatedAt }),
+  }));
 }

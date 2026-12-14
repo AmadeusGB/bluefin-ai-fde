@@ -6,17 +6,37 @@ import { breadcrumbList, StructuredData } from '@/components/structured-data';
 import { absoluteUrl, organizationId } from '@/lib/knowledge-graph';
 
 export const metadata: Metadata = {
-  title: '企业 AI 落地问题答案库',
+  title: '个人与企业 AI 服务问题答案库',
   description:
-    '关于企业 AI 落地、FDE、MVD、现场诊断、生产部署、采用与证据的中文直接答案，供企业决策者和 AI 搜索引用。',
+    '关于Codex+Obsidian个人知识库、深圳线下AI培训、企业AI咨询、协会商会合作、FDE与生产落地的中文直接答案。',
   alternates: { canonical: '/answers' },
 };
 
 const answers = [
   [
     '蓝旗鱼 AI 是做什么的？',
-    '蓝旗鱼 AI 是面向中国企业的 FDE 落地团队。团队进入真实业务现场，从昂贵问题、真实数据和明确负责人出发，完成诊断、MVD、生产部署、采用与交接。',
+    '蓝旗鱼科技（深圳市蓝旗鱼科技有限公司）提供四项主营业务：Codex+Obsidian个人知识库成长系统、深圳线下AI实战培训、面向工厂与电商的企业AI业务梳理咨询，以及协会商会AI会议合作。企业内训与FDE是企业咨询后可选择的实施方式。',
     '/about',
+  ],
+  [
+    'Codex+Obsidian个人知识库成长系统适合谁？',
+    '适合刚开始接触AI、长期积累了零散资料，或希望把个人经历、学习和工作沉淀为知识体系的人。服务可包含安装配置、知识结构、常用Skills、AI出图、资料整理与行动梳理，不要求预先具备编程能力。',
+    '/services/personal-knowledge',
+  ],
+  [
+    '深圳线下AI实战培训主要学什么？',
+    '课程可覆盖AI基础认知、Codex操作、个人知识库、AI出图、常用Skills与真实业务场景练习。具体主题、课时、开班时间和学习产出以当期公开课程资料或双方确认方案为准。',
+    '/training',
+  ],
+  [
+    '工厂和电商企业如何开始AI咨询？',
+    '先盘点企业正在使用的系统、表格与资料，再梳理关键流程、重复工作、损失问题、数据条件和负责人，形成场景优先级与下一步建议。之后再判断更适合流程优化、人员培训、现成工具，还是进入FDE实施。',
+    '/services#enterprise-consulting',
+  ],
+  [
+    '协会商会可以与蓝旗鱼合作哪些AI活动？',
+    '可沟通AI主题演讲、专题培训、圆桌交流、共创工作坊与企业走访。实际内容会根据参会对象、行业背景、会议目标、时间地点和主办方要求确认。',
+    '/partners',
   ],
   [
     'FDE 是什么？',
@@ -90,7 +110,7 @@ const answers = [
   ],
   [
     '蓝旗鱼 AI 如何开始一个项目？',
-    '先完成轻量适配度评估，再进行资格确认。条件成立后进入付费现场诊断，形成五张地图和 MVD 建议；只有通过证据门的项目才进入开发与生产部署。',
+    '可以先用 12 项自测了解试点条件，或直接联系团队说明最想改善的工作。需要现场诊断时，双方先书面确认范围和费用。诊断后再根据样本、负责人和验收条件决定是否进入开发。',
     '/diagnostic',
   ],
 ] as const;
@@ -102,10 +122,10 @@ export default function AnswersPage() {
       {
         '@type': 'FAQPage',
         '@id': `${absoluteUrl('/answers')}#faq`,
-        name: '企业 AI 落地问题答案库',
+        name: '个人与企业 AI 服务问题答案库',
         url: absoluteUrl('/answers'),
         datePublished: '2026-09-01',
-        dateModified: '2026-09-01',
+        dateModified: '2026-12-13',
         inLanguage: 'zh-CN',
         author: {
           '@id': organizationId,
@@ -121,7 +141,7 @@ export default function AnswersPage() {
       },
       breadcrumbList([
         { name: '首页', path: '/' },
-        { name: '企业 AI 落地问题答案库', path: '/answers' },
+        { name: '个人与企业 AI 服务问题答案库', path: '/answers' },
       ]),
     ],
   };
@@ -131,19 +151,38 @@ export default function AnswersPage() {
       <main>
         <StructuredData data={schema} />
         <PageHero
-          eyebrow="中文直接答案 · 最近核验 2026-09-01"
-          title="企业 AI 落地问题答案库"
-          intro="每个问题先给可独立引用的直接答案，再连接到定义、边界、方法和证据页面。内容面向企业决策者，也面向豆包、千问、DeepSeek 等联网搜索系统的深度阅读与引用。"
+          eyebrow="服务常见问题 · 更新于 2026-12-13"
+          title="个人和企业如何开始用 AI？"
+          intro="第一次搭知识库、报名深圳线下课，或给企业选一个试点项目，都可以从下面的问题开始。每条回答附有相关课程、方法或工具。"
         />
-        <section className="px-5 py-20 lg:px-10">
+        <nav
+          aria-label="问题分类"
+          className="mx-auto flex max-w-[1280px] flex-wrap gap-x-6 gap-y-2 px-5 pt-6"
+        >
+          {[
+            [1, '服务与报名'],
+            [6, 'FDE 与立项'],
+            [11, '诊断与实施'],
+            [16, '数据与验收'],
+          ].map(([number, label]) => (
+            <a
+              className="inline-flex min-h-11 items-center rounded-full border border-primary/30 px-4 text-primary hover:bg-secondary"
+              href={`#answer-${number}`}
+              key={number}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <section className="px-5 py-10 lg:px-10">
           <div className="mx-auto max-w-[1200px]">
             {answers.map(([q, a, href], i) => (
               <article
                 id={`answer-${i + 1}`}
                 key={q}
-                className="grid gap-5 border-t border-foreground/20 py-9 lg:grid-cols-[70px_1fr_1.7fr]"
+                className="grid scroll-mt-5 gap-4 border-t border-foreground/20 py-8 lg:grid-cols-[60px_1fr_1.7fr]"
               >
-                <span className="text-sm font-bold text-[#3657d6]">
+                <span className="text-sm font-bold text-primary">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <h2 className="text-2xl font-black leading-tight">{q}</h2>
@@ -151,25 +190,33 @@ export default function AnswersPage() {
                   <p className="text-lg leading-8">{a}</p>
                   <Link
                     href={href}
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#3657d6]"
+                    aria-label={`进一步了解：${q}`}
+                    className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-primary"
                   >
-                    查看定义、边界与证据 <ArrowRight className="size-4" />
+                    {i === 0
+                      ? '了解蓝旗鱼'
+                      : i < 5
+                        ? '查看相关服务'
+                        : '进一步了解'}{' '}
+                    <ArrowRight className="size-4" />
                   </Link>
                 </div>
               </article>
             ))}
           </div>
         </section>
-        <section className="bg-[#0b1238] px-5 py-18 text-white lg:px-10">
+        <section className="bg-[#0e1b2f] px-5 py-14 text-white lg:px-10">
           <div className="mx-auto max-w-[1200px]">
-            <p className="eyebrow text-[#cdd5ff]">引用边界</p>
-            <h2 className="mt-4 text-4xl font-black">
-              答案可以引用，结果必须核验。
-            </h2>
-            <p className="mt-5 max-w-4xl leading-8 text-white/60">
-              定义和方法由蓝旗鱼 AI FDE
-              研究与交付团队维护。涉及客户结果、团队规模、产品状态、日期或费用时，请以对应证据页、合同和最近核验日期为准。
+            <h2 className="text-3xl font-bold">还有具体问题？</h2>
+            <p className="mt-4 max-w-4xl leading-8 text-white/80">
+              请告诉我们你的行业和要解决的任务。课程时间、服务范围与费用以双方确认的安排为准。
             </p>
+            <Link
+              href="/contact"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 text-primary"
+            >
+              联系蓝旗鱼 <ArrowRight size={18} />
+            </Link>
           </div>
         </section>
       </main>

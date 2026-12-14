@@ -1,11 +1,112 @@
 import type { Metadata } from 'next';
-import Link from '@/components/safe-link';
-import { ArrowRight, Check, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { PageHero, SiteFooter, SiteHeader } from '@/components/site-shell';
-import { siteUrl } from '@/lib/knowledge-graph';
-export const metadata:Metadata={title:'合作伙伴与城市 FDE',description:'蓝旗鱼 AI 面向协会、园区、城市 FDE、技术伙伴和研究机构的合作准入标准、交付边界与质量规则。',alternates:{canonical:'/partners'}};
-const roles=[['行业入口伙伴','协会、商会、园区和专业机构负责连接真实业务现场，不负责承诺技术结果。'],['城市 FDE 伙伴','在本地完成访谈、流程观察、采用支持与项目协同，接受统一方法和证据标准。'],['技术与产品伙伴','提供经过验证的模型、数据、集成或基础设施能力，不绕过客户权限与采购边界。'],['研究与内容伙伴','联合开展调查、白皮书、公开活动和方法研究，明确数据来源与署名规则。']];
-const gates=['能接触真实业务负责人和一线流程，而不是只转发销售线索','认同诊断先于开发、MVD 先于大规模部署','愿意公开利益关系、角色边界与项目责任','接受数据授权、保密、日志、人工闸门和退出机制','不把 Demo、培训或未授权原型包装成客户成功'];
-const stops=['只按线索数量收取不透明佣金','对客户承诺“全自动”“零风险”或固定经营结果','要求绕过数据授权、采购、审计或安全流程','拒绝记录基线、验收结果、限制和失败复盘'];
-export default function Page(){const schema={'@context':'https://schema.org','@type':'Service',name:'蓝旗鱼 AI 合作伙伴与城市 FDE 计划',provider:{'@type':'Organization',name:'蓝旗鱼 AI',url:siteUrl},areaServed:{'@type':'Country',name:'中国'},description:metadata.description};return <><SiteHeader/><main><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><PageHero eyebrow="合作伙伴网络 · 公开准入规则" title="共同进入现场，也共同对交付证据负责。" intro="蓝旗鱼需要本地行业理解、客户信任和长期采用支持，但不会用松散加盟扩张。所有伙伴都必须明确角色、责任、利益关系和可核验交付标准。"/><section className="px-5 py-20 lg:px-10"><div className="mx-auto max-w-[1300px]"><div className="grid gap-px bg-foreground/15 md:grid-cols-2">{roles.map(([title,detail],index)=><article key={title} className="bg-background p-8"><span className="text-xs text-[#3657d6]">0{index+1}</span><h2 className="mt-7 text-2xl font-black">{title}</h2><p className="mt-4 leading-7 text-muted-foreground">{detail}</p></article>)}</div></div></section><section className="bg-[#0b1238] px-5 py-20 text-white lg:px-10"><div className="mx-auto max-w-[1300px]"><p className="eyebrow text-[#cdd5ff]">城市 FDE 协作闭环</p><h2 className="mt-5 text-4xl font-black tracking-[-.04em] lg:text-6xl">入口在本地，方法与证据必须统一。</h2><div className="mt-12 grid gap-px bg-white/15 md:grid-cols-5">{[['资格初筛','伙伴确认负责人、问题和基本数据条件'],['联合诊断','蓝旗鱼与本地伙伴共同画五张地图'],['MVD 决策','明确范围、基线、人工边界和停止条件'],['生产与采用','按权限上线，记录使用、异常和业务结果'],['交接与证据','客户接管，授权后再形成案例与复用资产']].map(([title,detail],index)=><article key={title} className="bg-[#0b1238] p-6"><span className="text-xs text-[#cdd5ff]">0{index+1}</span><h3 className="mt-7 text-xl font-black">{title}</h3><p className="mt-3 text-sm leading-6 text-white/55">{detail}</p></article>)}</div></div></section><section className="px-5 py-20 lg:px-10"><div className="mx-auto grid max-w-[1300px] gap-10 lg:grid-cols-2"><div><p className="eyebrow text-[#3657d6]">准入条件</p><h2 className="mt-4 text-4xl font-black">先证明能守住边界。</h2><div className="mt-8 space-y-4">{gates.map((item)=><p key={item} className="flex gap-3 border-t border-foreground/15 pt-4 leading-7"><Check className="mt-1 size-5 shrink-0 text-[#3657d6]"/>{item}</p>)}</div></div><div className="bg-[#f1eee5] p-8"><p className="eyebrow text-[#8b4a38]">直接停止合作</p><div className="mt-6 space-y-5">{stops.map((item)=><p key={item} className="flex gap-3 leading-7 text-muted-foreground"><X className="mt-1 size-4 shrink-0 text-[#8b4a38]"/>{item}</p>)}</div></div></div></section><section className="bg-[#e7eaff] px-5 py-18 lg:px-10"><div className="mx-auto grid max-w-[1300px] gap-10 lg:grid-cols-[1.2fr_.8fr]"><div><p className="eyebrow text-[#3657d6]">当前公开状态</p><h2 className="mt-4 text-4xl font-black">尚未发布认证伙伴名单。</h2><p className="mt-5 max-w-3xl leading-8 text-muted-foreground">本页是合作标准和申请入口，不代表页面提到的任何机构已经与蓝旗鱼建立伙伴关系。未来只有完成准入、共同交付和授权公开后，才会展示名称与证据。</p></div><div className="flex flex-col justify-center gap-3"><Button nativeButton={false} render={<Link href="/apply?source=partner"/>} className="h-12 rounded-none">提交合作申请 <ArrowRight/></Button><Button nativeButton={false} render={<Link href="/tools/project-decision-scorer"/>} variant="outline" className="h-12 rounded-none bg-transparent">先查看项目质量标准</Button></div></div></section></main><SiteFooter/></>}
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import {
+  ServiceContact,
+  ServiceIntro,
+  ServiceSteps,
+} from '@/components/service-detail';
+import { ReportList } from '@/components/world/report-list';
+import { WorldShell } from '@/components/world/shell';
+import { shareCard } from '@/lib/share-card';
+
+export const metadata: Metadata = {
+  title: '协会商会 AI 会议合作｜演讲、培训与工作坊',
+  description:
+    '蓝旗鱼科技面向协会、商会、园区与企业家组织提供 AI 主题演讲、专题培训、圆桌交流与工作坊合作。查看深圳 AGIC 分享、开平青企大课堂报道和活动筹备建议。',
+  alternates: { canonical: '/partners' },
+  openGraph: shareCard(
+    '/partners',
+    '/events/2026/kaiping-0905.webp',
+    '开平青企大课堂专题课',
+  ),
+};
+
+const formats = [
+  [
+    '主题演讲',
+    '适合行业大会或会员年会。用企业熟悉的订单、报价和售后问题，讲清楚 AI 能帮哪一步、哪里仍要人判断。',
+  ],
+  [
+    '专题培训',
+    '适合希望会员亲手练习的专场。可按半天、一天或系列课安排 Codex、知识库或企业业务练习。',
+  ],
+  [
+    '圆桌对谈',
+    '适合企业负责人交流。提前征集会员提问，让不同岗位聊一聊做法、成本和踩过的坑。',
+  ],
+  [
+    '共创工作坊',
+    '适合有具体问题的团队。可结合企业走访，现场画出一条流程，选出一个可以试验的环节并约定复盘方式。',
+  ],
+] as const;
+
+export default function Page() {
+  return (
+    <WorldShell>
+      <div className="service-detail">
+        <ServiceIntro
+          model="network"
+          label="协会商会 AI 会议合作"
+          title={
+            <>
+              从会员的问题，
+              <br />
+              定一场 AI 活动
+            </>
+          }
+          description="蓝旗鱼科技与协会、商会、园区和企业家组织共同策划活动。会员想看 AI 能做什么，还是想带着业务问题动手练？根据参会者和会议目标，我们一起选题、定形式。"
+          image="/events/2026/agic-0827.webp"
+          alt="蓝旗鱼科技创始人刘向在 2026 深圳 AGIC 大会现场分享企业知识治理与 AI 场景落地"
+          source={{ href: '/news/agic-2026', title: '深圳 AGIC · 2026.08.27' }}
+          action={{ title: '洽谈会议合作', href: '#consult' }}
+          secondary={{ title: '看活动报道', href: '#reports' }}
+        />
+        <ServiceSteps
+          label="合作形式"
+          title="听一场，还是动手做一场？"
+          steps={formats}
+        >
+          <Link className="offer-link" href="/training">
+            了解线下实操课程
+            <ArrowUpRight aria-hidden size={18} />
+          </Link>
+        </ServiceSteps>
+        <section className="offer-section">
+          <p className="offer-kicker">选题示例</p>
+          <h2 className="offer-subtitle">同样聊 AI，换一群人就换一种讲法</h2>
+          <div className="offer-pair">
+            <article>
+              <p className="offer-kicker">制造业商会 · 主题分享与圆桌</p>
+              <h3>报价为什么总要问老师傅？</h3>
+              <p>
+                拿一张脱敏询价单，请业务员说说缺哪些条件，工程师说明工艺差异，再讨论
+                AI 可以查哪些历史记录、最后由谁拍板。
+              </p>
+            </article>
+            <article>
+              <p className="offer-kicker">电商协会 · 现场工作坊</p>
+              <h3>怎样从退货留言里找线索？</h3>
+              <p>
+                让运营和客服读同一组留言，先各自分类，再比较 AI
+                给出的结果。一条条回看原文，找出分歧，整理成团队可复用的分类说明。
+              </p>
+            </article>
+          </div>
+        </section>
+        <section className="offer-section" id="reports">
+          <p className="offer-kicker">公开报道</p>
+          <h2 className="offer-subtitle">深圳大会与开平课堂</h2>
+          <ReportList slugs={['agic-2026', 'kaiping-2026']} />
+          <Link className="offer-link" href="/events/kaiping-0905">
+            看开平专题课现场
+            <ArrowUpRight aria-hidden size={18} />
+          </Link>
+        </section>
+        <ServiceContact title="一起定议题和档期">
+          请说明主办方、会员行业、预计人数、城市与时间。再带一个会员最关心的问题，我们就能一起讨论讲什么、怎么参与，以及会后要留下哪些资料。
+        </ServiceContact>
+      </div>
+    </WorldShell>
+  );
+}

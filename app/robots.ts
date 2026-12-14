@@ -1,3 +1,42 @@
 import type { MetadataRoute } from 'next';
-import { siteUrl } from '@/lib/knowledge-graph';
-export default function robots():MetadataRoute.Robots{return {rules:[{userAgent:'*',allow:'/'},{userAgent:'Baiduspider',allow:'/'},{userAgent:'Bytespider',allow:'/'},{userAgent:'Sogou web spider',allow:'/'},{userAgent:'360Spider',allow:'/'},{userAgent:'YisouSpider',allow:'/'},{userAgent:'Googlebot',allow:'/'},{userAgent:'Bingbot',allow:'/'},{userAgent:'OAI-SearchBot',allow:'/'},{userAgent:'ChatGPT-User',allow:'/'}],sitemap:`${siteUrl}/sitemap.xml`,host:siteUrl};}
+import { absoluteUrl } from '@/lib/knowledge-graph';
+
+export default function robots(): MetadataRoute.Robots {
+  if (process.env.PREVIEW_MODE === 'true') {
+    return { rules: { userAgent: '*', disallow: '/' } };
+  }
+
+  return {
+    rules: {
+      // All crawlers share the same boundaries, including named search bots.
+      userAgent: [
+        '*',
+        'Baiduspider',
+        'Bytespider',
+        'Sogou web spider',
+        '360Spider',
+        'YisouSpider',
+        'Googlebot',
+        'Bingbot',
+        'OAI-SearchBot',
+        'ChatGPT-User',
+      ],
+      allow: '/',
+      disallow: [
+        '/operations',
+        '/members',
+        '/community',
+        '/guest',
+        '/join',
+        '/login',
+        '/register',
+        '/api/operations',
+        '/api/community',
+        '/api/diagnostic-applications',
+        '/api/funnel-events',
+        '/api/health',
+      ],
+    },
+    sitemap: absoluteUrl('/sitemap.xml'),
+  };
+}
