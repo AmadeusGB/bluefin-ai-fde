@@ -1,0 +1,124 @@
+/* finesse · register=brand · A=ice and midnight · B=FangYuan · C=interactive illustration · D=depth with static fallback · E=procedural geometry */
+/* Two standalone articles share a CSS-only illustration. Each sheet turns
+   about the same spine, in the same 3D space. Text stays in normal flow. */
+.ocean-book {
+  --paper-shine: #84e9ff;
+  --pool: #258dff66;
+  position: absolute;
+  width: min(24%, 300px);
+  aspect-ratio: 1.65;
+  top: 47%;
+  right: 6%;
+  transform: translateY(-50%);
+  perspective: 880px;
+  pointer-events: none;
+}
+.ocean-book-day {
+  --paper-shine: #a6ebff;
+  --pool: #388dda45;
+  /* The static position follows the wrapping author panel above it. */
+  top: auto;
+  width: min(33%, 214px);
+  right: 12%;
+  transform: translateY(9%);
+}
+.ocean-book::before {
+  content: '';
+  position: absolute;
+  inset: 82% -6% -30%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse closest-side, var(--pool), transparent);
+}
+.ocean-folio {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(39deg) rotateZ(10deg) rotateY(-9deg);
+}
+.ocean-folio i {
+  position: absolute;
+  inset: 0 0 0 50%;
+  border: 1px solid var(--paper-shine);
+  border-radius: 2% 9% 9% 2% / 2% 7% 7% 2%;
+  transform-origin: left center;
+  transform: rotateY(var(--open));
+  background:
+    linear-gradient(90deg, #2343ad74, transparent 15%, #d6ffff40 85%, #99dfff),
+    linear-gradient(145deg, #e1ffff, #75ccff 33%, #438ef9 72%, #545ec9);
+  box-shadow: inset 0 0 8px #85e3ff, 0 1px 3px #2c6cc14a;
+}
+.ocean-folio i:nth-child(1),
+.ocean-folio i:nth-child(9) {
+  background: linear-gradient(115deg, #5641bb, #1043b3 25%, #225fed 83%, #6ba4f8);
+  box-shadow: inset 0 0 8px #355bff, 0 0 30px #3797e43b;
+  inset: -2% -3% -3% 50%;
+}
+.ocean-folio i:nth-child(1) { --open: -176deg; }
+.ocean-folio i:nth-child(2) { --open: -166deg; }
+.ocean-folio i:nth-child(3) { --open: -154deg; }
+.ocean-folio i:nth-child(4) { --open: -136deg; }
+.ocean-folio i:nth-child(5) { --open: -108deg; }
+.ocean-folio i:nth-child(6) { --open: -51deg; }
+.ocean-folio i:nth-child(7) { --open: -30deg; }
+.ocean-folio i:nth-child(8) { --open: -15deg; }
+.ocean-folio i:nth-child(9) { --open: -5deg; }
+.ocean-folio i:nth-child(5),
+.ocean-folio i:nth-child(6) {
+  background:
+    linear-gradient(90deg, #1557ae72, transparent 22%),
+    linear-gradient(155deg, #eeffff, #afebff 45%, #669ff6);
+}
+.ocean-folio i:nth-child(5)::after,
+.ocean-folio i:nth-child(6)::after {
+  content: '';
+  position: absolute;
+  inset: 15% 17% 23%;
+  border-top: 6px solid #267aea80;
+  background: repeating-linear-gradient(
+    transparent 0 11%,
+    #2464bb48 11% 13%
+  );
+}
+@media (max-width: 959px) {
+  .ocean-book:not(.ocean-book-day) {
+    width: 17%;
+    top: 34%;
+  }
+}
+@media (max-width: 720px) {
+  .ocean-book:not(.ocean-book-day) {
+    width: clamp(58px, 17%, 72px);
+    top: 48px;
+    right: 8%;
+  }
+  .ocean-book-day {
+    width: min(35%, 183px);
+    right: 8%;
+    transform: translateY(5%);
+  }
+}
+@media (max-width: 460px) {
+  .ocean-book-day {
+    width: min(26%, max(54px, 100% - 228px));
+    transform: translateY(25%);
+  }
+}
+@media screen and (min-width: 721px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .ocean-folio {
+    animation: ocean-lift 2.8s ease-in-out;
+  }
+  .ocean-folio i:nth-child(5) {
+    animation: ocean-turn 1.9s .2s cubic-bezier(.28,.08,.28,1) backwards;
+  }
+  @keyframes ocean-turn {
+    from { transform: rotateY(-55deg); }
+    76% { transform: rotateY(-117deg); }
+    to { transform: rotateY(var(--open)); }
+  }
+  @keyframes ocean-lift {
+    50% { transform: translateY(-5%) rotateX(34deg) rotateZ(6deg) rotateY(-5deg); }
+  }
+}
+@media print {
+  .ocean-book { display: none; }
+}

@@ -1,3 +1,4 @@
+import { TidalScene } from '@/components/world/tidal-scene';
 import Link from 'next/link';
 import { WorldShell } from '@/components/world/shell';
 import { publicCaseSummaries } from '@/lib/public-copy';
@@ -10,7 +11,8 @@ export const metadata = {
 export default function Page() {
   return (
     <WorldShell>
-      <div className="page-heading">
+      <div className="page-heading ocean-intro">
+        <TidalScene />
         <p className="micro accent">PUBLIC PROJECT NOTES</p>
         <h1>
           先看业务问题，

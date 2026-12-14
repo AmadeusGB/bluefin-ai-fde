@@ -1,3 +1,4 @@
+import { TidalScene } from '@/components/world/tidal-scene';
 import Image from 'next/image';
 import Link from 'next/link';
 import { WorldShell } from '@/components/world/shell';
@@ -13,14 +14,13 @@ export const metadata = {
 export default function Page() {
   return (
     <WorldShell>
-      <div className="page-heading">
-        <p className="micro accent">THE PEOPLE BEHIND BLUEFIN</p>
-        <h1>
-          在一线，
-          <br />
-          一起把事情做成。
-        </h1>
-        <p className="intro">连接企业经营经验与技术实践。</p>
+      <div className="page-heading ocean-intro">
+        <TidalScene />
+        <p className="micro accent">蓝旗鱼科技</p>
+        <h1>创始团队</h1>
+        <p className="intro">
+          刘向从经营和培训入手，郭斌负责技术实践，邹英鹏对接企业需求。选择成员，了解他们的行业经历与工作方向。
+        </p>
       </div>
       <div className="founder-grid">
         {founders.map((p) => (
@@ -49,7 +49,7 @@ export default function Page() {
       </div>
       <section className="content-section">
         <div className="section-heading">
-          <h2>把实践带到现场。</h2>
+          <h2>团队分享与公开报道</h2>
         </div>
         <ReportList />
       </section>

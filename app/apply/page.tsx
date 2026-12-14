@@ -1,36 +1,51 @@
-import type { Metadata } from "next";
-import Link from "@/components/safe-link";
-import { ApplicationForm } from "@/components/application-form";
-import { PageHero, SiteFooter, SiteHeader } from "@/components/site-shell";
+import { TidalScene } from '@/components/world/tidal-scene';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowUpRight, Phone } from 'lucide-react';
+import { ApplicationForm } from '@/components/application-form';
+import { WorldShell } from '@/components/world/shell';
+import { company } from '@/lib/company';
+import './application.css';
+
 export const metadata: Metadata = {
-  title: "申请企业 AI 业务诊断",
+  title: '申请企业 AI 业务诊断',
   description:
-    "提交结构化企业 AI 业务诊断申请，说明行业、业务问题、负责人和联系方式。",
-  alternates: { canonical: "/apply" },
+    '向蓝旗鱼科技说明工厂、电商或其他业务遇到的问题。了解初次沟通、付费现场诊断的区别，填写业务情况和联系方式。',
+  alternates: { canonical: '/apply' },
 };
+
 export default function Page() {
   return (
-    <>
-      <SiteHeader />
-      <main>
-        <PageHero
-          eyebrow="商业漏斗 · 资格确认"
-          title="提交一个真实问题，而不是一份功能清单。"
-          intro="请用几分钟说明问题发生在哪里、造成什么损失、谁负责结果。蓝旗鱼会先做资格判断；只有问题、数据和组织条件匹配，才进入下一步沟通。"
-        />
-        <section className="px-5 py-20 lg:px-10">
-          <div className="mx-auto max-w-[1000px]">
-            <div className="mb-10 border-l-4 border-[#3657d6] bg-secondary p-6 text-sm leading-7">
-              提交后先进行资格判断；30 分钟资格确认不等于完整方案咨询。通过后再书面确认付费现场诊断的范围、周期与报价。{' '}
-              <Link href="/field-diagnostic" className="font-bold underline underline-offset-4">
-                查看交付物与合作边界
-              </Link>
-            </div>
-            <ApplicationForm />
+    <WorldShell>
+      <div className="bf-application">
+        <header className="apply-guide compact-intro">
+          <TidalScene variant="compact" kind="orbit" />
+          <p>企业 AI 业务诊断申请</p>
+          <h1>哪一步最费时间？</h1>
+          <p>
+            挑一件经常发生的事，说明谁在做、现在怎么做、出了什么问题。如果还没算过损失，直接选“尚未测算”即可。
+          </p>
+          <div>
+            <h2>提交后怎么安排？</h2>
+            <p>
+              蓝旗鱼会先看业务问题、资料和负责人情况。如果适合继续，我们会联系你安排
+              30 分钟初步沟通。
+            </p>
+            <p>
+              初次沟通用于确认需求。需要付费现场诊断时，双方会另行书面确认范围、周期和报价。
+            </p>
+            <Link href="/field-diagnostic">
+              了解现场诊断内容
+              <ArrowUpRight aria-hidden size={18} />
+            </Link>
           </div>
-        </section>
-      </main>
-      <SiteFooter />
-    </>
+          <a href={`tel:${company.phone}`}>
+            <Phone aria-hidden size={17} />
+            {company.phone}
+          </a>
+        </header>
+        <ApplicationForm />
+      </div>
+    </WorldShell>
   );
 }

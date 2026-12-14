@@ -1,15 +1,23 @@
+import { TidalScene } from '@/components/world/tidal-scene';
 import Image from 'next/image';
 import Link from 'next/link';
 import { WorldShell } from '@/components/world/shell';
 import { ArrowUpRight } from 'lucide-react';
 import { companyDescription } from '@/lib/public-copy';
 import { company } from '@/lib/company';
+import { shareCard } from '@/lib/share-card';
 import { ReportList } from '@/components/world/report-list';
 import { absoluteUrl, organizationId } from '@/lib/knowledge-graph';
 export const metadata = {
-  title: '关于蓝旗鱼科技',
-  description: companyDescription,
+  title: { absolute: '关于蓝旗鱼科技｜深圳市蓝旗鱼科技有限公司' },
+  description:
+    '深圳市蓝旗鱼科技有限公司成立于 2025 年 8 月，在深圳办公。了解个人知识库、深圳线下 AI 培训、工厂电商 AI 咨询、协会商会合作，以及创始团队与公开报道。',
   alternates: { canonical: '/about' },
+  openGraph: shareCard(
+    '/about',
+    '/events/2026/salon-0919.webp',
+    '蓝旗鱼线下分享沙龙合影',
+  ),
 };
 export default function Page() {
   const schema = {
@@ -20,7 +28,7 @@ export default function Page() {
     url: absoluteUrl('/about'),
     description: companyDescription,
     about: { '@id': organizationId },
-    dateModified: '2026-11-13',
+    dateModified: '2026-12-13',
     inLanguage: 'zh-CN',
   };
   return (
@@ -29,28 +37,27 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <div className="page-heading">
-        <p className="micro accent">ABOUT BLUEFIN</p>
-        <h1>
-          让AI进入成长，
-          <br />
-          也进入业务现场。
-        </h1>
+      <div className="page-heading ocean-intro">
+        <TidalScene />
+        <p className="micro accent">关于我们</p>
+        <h1>蓝旗鱼科技</h1>
         <p className="intro">
-          蓝旗鱼科技，为个人提供AI成长服务，为企业提供AI业务梳理与落地咨询。
+          {company.legalName}于{company.founded}
+          成立，办公地点在深圳市龙岗区。团队为个人搭建 AI
+          知识库、在深圳开设线下实战课，也为工厂和电商企业梳理业务，与协会商会合办
+          AI 主题活动。
         </p>
       </div>
       <div className="about-statement">
-        <span className="micro">我们的工作</span>
+        <span className="micro">我们的做法</span>
         <div>
-          <h2>
-            从个人会用，
-            <br />
-            到组织真正用起来。
-          </h2>
-          <p>{companyDescription}</p>
+          <h2>先拿一件手头的事来试。</h2>
           <p>
-            面向个人、企业管理者、业务骨干及协会商会，从明确问题出发，连接学习、梳理、试点与实际使用。
+            个人可以从上周的一次会议开始。把笔记交给 AI
+            整理，自己核实决定、负责人和截止日期，再存入知识库。下次开会前，就能按项目找回进度。
+          </p>
+          <p>
+            企业可以从一张报价单开始。我们和业务负责人一起看谁整理需求、谁核价、谁审批，找出重复录入和容易出错的环节，再决定先改流程、做内训，还是安排工程师参与试点。
           </p>
           <Link href="/services" className="text-link">
             了解四项主营业务 <ArrowUpRight size={17} />
@@ -128,7 +135,7 @@ export default function Page() {
       <section className="content-section">
         <div className="section-heading">
           <p className="micro accent">公开报道</p>
-          <h2>在交流中，推动实践。</h2>
+          <h2>深圳大会分享与开平专题课</h2>
         </div>
         <ReportList />
       </section>

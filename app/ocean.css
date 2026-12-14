@@ -1,0 +1,470 @@
+/* finesse · register=brand · A=night sea + luminous enamel · B=FangYuan · C=live stage, flowing editorial grid · D=WebGL + scroll depth · E=procedural marlin and local workshop photos */
+.ocean-scene {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  color: var(--bf-ink);
+  background: radial-gradient(ellipse closest-side, #1768d63d, transparent);
+}
+.ocean-viewport,
+.ocean-viewport > :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.ocean-viewport {
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent,
+      #121c28 9%,
+      #121c28 91%,
+      transparent
+    ),
+    linear-gradient(
+      to bottom,
+      transparent,
+      #121c28 7%,
+      #121c28 90%,
+      transparent
+    );
+  mask-composite: intersect;
+}
+.ocean-scene[data-mode='playing'] .ocean-viewport {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+.ocean-scene[data-mode='playing'] .ocean-viewport:active {
+  cursor: grabbing;
+}
+.ocean-scene:not([data-mode='still']) .ocean-viewport > img {
+  visibility: hidden;
+}
+.ocean-controls,
+.ocean-tabs {
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  gap: 3px;
+  max-width: 100%;
+  color: #d2e6f7;
+  font-size: 14px;
+  line-height: 1.4;
+  border-radius: 40px;
+}
+.ocean-controls {
+  position: absolute;
+  bottom: 0;
+  right: 7%;
+}
+:is(.ocean-controls, .ocean-tabs) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 40px;
+  border: 1px solid #a9d9ff38;
+  color: inherit;
+  font-weight: 540;
+  font-size: inherit;
+  background: #091729bc;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.ocean-scene.ocean-hero .ocean-controls button:first-child:has(span) {
+  padding-inline: 16px;
+}
+:is(.ocean-controls, .ocean-tabs) button:is(:hover, :focus-visible) {
+  border-color: #95daffa8;
+  background: #152f4d;
+  color: #edfaff;
+}
+.ocean-tabs {
+  background: #0a192d;
+  margin: 16px auto 0;
+  padding: 3px;
+  border: 1px solid var(--bf-line);
+}
+.ocean-tabs button {
+  padding-inline: 17px;
+  background: transparent;
+  border-color: transparent;
+  font-size: 15px;
+}
+.ocean-tabs button[aria-pressed='true'] {
+  background: var(--bf-accent);
+  color: #071728;
+}
+.ocean-switch {
+  position: relative;
+  min-width: 0;
+}
+.ocean-switch[data-view='original'] .ocean-tabs {
+  visibility: hidden;
+}
+.ocean-switch[data-view='model'] .offer-visual {
+  visibility: hidden;
+}
+.ocean-photo {
+  position: absolute;
+  inset: 0 0 68px;
+}
+.ocean-photo .ocean-viewport {
+  bottom: 18px;
+  height: auto;
+}
+.ocean-photo .ocean-controls {
+  right: 1%;
+  bottom: 0;
+}
+.ocean-intro {
+  position: relative;
+  isolation: isolate;
+}
+.ocean-intro > .ocean-inline {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36%;
+  height: min(100%, 390px);
+}
+.ocean-intro .ocean-controls {
+  right: 1%;
+  bottom: 7%;
+}
+.ocean-intro.ocean-intro:is(.page-heading, .bf-page-intro, .offer-overview) {
+  min-height: clamp(245px, 23vw, 350px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-right: min(37%, 462px);
+}
+.service-detail .ocean-intro.offer-overview {
+  margin-bottom: 22px;
+}
+.service-detail .ocean-intro.offer-overview h1 {
+  font-size: clamp(42px, 4.3vw, 65px);
+  text-wrap: balance;
+}
+.knowledge-library .library-intro.ocean-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-height: clamp(204px, 18vw, 274px);
+  justify-content: center;
+  align-items: stretch;
+  padding-right: min(40%, 496px);
+}
+.knowledge-library .ocean-intro .library-search {
+  width: min(100%, 530px);
+  margin-top: 0;
+}
+.compact-intro .ocean-compact {
+  width: min(100%, 330px);
+  height: clamp(136px, 13vw, 192px);
+  margin-bottom: 12px;
+}
+.compact-intro .ocean-controls {
+  right: 0;
+  bottom: 0;
+}
+.ocean-hero {
+  position: absolute;
+  top: 48%;
+  transform: translateY(-50%);
+  right: max(1vw, calc(50% - 690px));
+  width: min(49vw, 701px);
+  height: min(93%, 530px);
+}
+.ocean-hero .ocean-viewport {
+  bottom: 24px;
+  height: auto;
+}
+.ocean-hero .ocean-controls {
+  right: 10%;
+  bottom: 4%;
+}
+.bf-home .bf-hero {
+  padding-block: clamp(88px, 8.8vw, 144px) clamp(100px, 9.4vw, 154px);
+}
+.bf-home .bf-intro {
+  max-width: 52%;
+}
+.bf-hero .tide-water {
+  opacity: 0.53;
+}
+.bf-hero .tide::before {
+  background:
+    linear-gradient(90deg, #060b14fa 4%, #060b14af 38%, transparent 80%),
+    linear-gradient(0deg, #060b14, transparent 25%, transparent 61%, #060b14b8);
+}
+
+@media (max-width: 1100px) and (min-width: 741px) {
+  .bf-home .bf-hero h1 {
+    font-size: clamp(39px, 5.45vw, 60px);
+  }
+  .bf-home .bf-hero .bf-actions {
+    gap: 9px;
+  }
+  .bf-home .bf-hero .bf-actions > :is(button, a) {
+    padding-inline: 16px;
+    font-size: 16px;
+  }
+  .bf-home .bf-hero .bf-actions svg {
+    width: 16px;
+  }
+  .ocean-hero {
+    width: 47vw;
+    right: 0;
+    height: 41vw;
+  }
+  .service-detail .ocean-intro.offer-overview h1 {
+    font-size: clamp(33px, 4.2vw, 48px);
+  }
+  .ocean-controls {
+    right: 1%;
+  }
+}
+@media (max-width: 740px) {
+  .bf-home .bf-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 0 48px;
+  }
+  .bf-home .bf-hero .bf-intro {
+    max-width: 35em;
+  }
+  .bf-home .bf-hero .tide::before {
+    background: linear-gradient(
+      0deg,
+      #060b14 3%,
+      #060b14ef 36%,
+      #060b1400 70%,
+      #060b14ad
+    );
+  }
+  .bf-home .bf-hero .tide-water {
+    object-position: 75% 20%;
+  }
+  .bf-home .bf-hero .ocean-hero {
+    position: relative;
+    transform: none;
+    top: auto;
+    right: auto;
+    width: 100%;
+    height: clamp(208px, 59vw, 310px);
+    max-width: 585px;
+    margin: 0 auto;
+  }
+  .ocean-hero .ocean-controls {
+    right: var(--bf-pad);
+    bottom: 0;
+    transform: translateY(40%);
+  }
+  .ocean-scene.ocean-hero .ocean-controls button:first-child:has(span) {
+    padding-inline: 0;
+  }
+  .ocean-hero .ocean-controls span {
+    display: none;
+  }
+  .ocean-hero .ocean-viewport {
+    inset: 0 0 5px;
+  }
+  .ocean-intro.ocean-intro:is(.page-heading, .bf-page-intro, .offer-overview),
+  .knowledge-library .library-intro.ocean-intro {
+    padding-right: 0;
+    min-height: 0;
+    padding-top: 8px;
+  }
+  .service-detail .ocean-intro.offer-overview {
+    margin-bottom: 0;
+  }
+  .service-detail .ocean-intro.offer-overview h1 {
+    font-size: clamp(32px, 7vw, 48px);
+  }
+  .ocean-intro > .ocean-inline {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    height: clamp(130px, 38vw, 199px);
+    width: 100%;
+    margin: 0 auto 10px;
+  }
+  .knowledge-library .library-intro.ocean-intro {
+    gap: 15px;
+    padding-top: 0;
+  }
+  .knowledge-library .ocean-intro .ocean-inline {
+    margin: 0;
+  }
+  .knowledge-library.knowledge-library {
+    padding-top: 10px;
+  }
+  .compact-intro .ocean-compact {
+    margin-inline: auto;
+  }
+  .ocean-intro .ocean-controls {
+    bottom: 2%;
+  }
+  .ocean-photo .ocean-controls {
+    bottom: 0;
+  }
+}
+@media (max-width: 360px) {
+  .bf-home .bf-actions > :is(a, button) {
+    padding-inline: 10px;
+  }
+  .bf-home .bf-actions {
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .ocean-controls {
+    display: none;
+  }
+}
+@media print {
+  .ocean-scene,
+  .ocean-tabs {
+    display: none;
+  }
+  .ocean-intro.ocean-intro:is(.page-heading, .bf-page-intro, .offer-overview),
+  .knowledge-library .library-intro.ocean-intro {
+    padding-right: 0;
+    min-height: 0;
+  }
+  .bf-home .bf-hero h1 em {
+    color: inherit;
+  }
+}
+/* The bottom of the site echoes the wake without creating another GL context. */
+.current-floor {
+  width: 100%;
+  height: clamp(54px, 7vw, 92px);
+  overflow: clip;
+  perspective: 360px;
+  pointer-events: none;
+  margin-top: 20px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #051c39 17%,
+    #051c39 82%,
+    transparent
+  );
+}
+body:not(:has([data-ocean], .ocean-switch)) .current-floor {
+  display: none;
+}
+.current-floor svg {
+  width: 100%;
+  height: 100%;
+  stroke: #51bbffc7;
+  opacity: 0.58;
+  stroke-width: 0.7;
+  transform: rotateX(26deg);
+}
+body:has([data-ocean], .ocean-switch) .bf-footer .bf-footer-body {
+  padding-top: 24px;
+}
+@media (scripting: none) {
+  .ocean-switch[data-view='original'] .ocean-tabs {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    body:has(.ocean-scene[data-mode='playing']) .current-floor svg {
+      animation: current-depth linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 58%;
+    }
+    body:has(.ocean-scene[data-mode='playing'])
+      :is(
+        .bf-mosaic > a,
+        .bf-block,
+        .event-card,
+        .founder-card,
+        .offer-section,
+        .offer-pair > article,
+        .library-feature,
+        .report-row
+      ) {
+      animation: surface-card linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 48%;
+    }
+    @keyframes current-depth {
+      from {
+        transform: rotateX(64deg) translateZ(-48px) scale(0.85);
+      }
+      to {
+        transform: rotateX(12deg) translateZ(10px) scale(1.06);
+      }
+    }
+    @keyframes surface-card {
+      from {
+        scale: 0.965;
+        translate: 0 14px;
+        rotate: x 9deg;
+      }
+      to {
+        scale: 1;
+        translate: 0 0;
+        rotate: x 0deg;
+      }
+    }
+  }
+}
+@media (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body:has(.ocean-scene[data-mode='playing'])
+    main
+    :is(
+      .bf-mosaic a,
+      .bf-album,
+      .bf-theory,
+      .offer-directory a,
+      .library-feature,
+      .event-card,
+      .founder-card,
+      .offer-pair article,
+      .report-row
+    ) {
+    transition:
+      transform 0.4s cubic-bezier(0.2, 0.73, 0.31, 1),
+      box-shadow 0.31s,
+      border-color 0.24s,
+      background-color 0.24s;
+  }
+  body:has(.ocean-scene[data-mode='playing']) main [data-lean]:hover {
+    transform: perspective(1100px) translateY(-4px) rotateX(var(--lean-x, 0deg))
+      rotateY(var(--lean-y, 0deg));
+    box-shadow: 0 20px 40px -24px #175cad70;
+    border-color: #8ad6ff88;
+    transition-duration: 0.145s;
+  }
+}
+@media print {
+  .current-floor {
+    display: none;
+  }
+}

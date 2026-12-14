@@ -110,7 +110,7 @@ const answers = [
   ],
   [
     '蓝旗鱼 AI 如何开始一个项目？',
-    '先完成轻量适配度评估，再进行资格确认。条件成立后进入付费现场诊断，形成五张地图和 MVD 建议；只有通过证据门的项目才进入开发与生产部署。',
+    '可以先用 12 项自测了解试点条件，或直接联系团队说明最想改善的工作。需要现场诊断时，双方先书面确认范围和费用。诊断后再根据样本、负责人和验收条件决定是否进入开发。',
     '/diagnostic',
   ],
 ] as const;
@@ -125,7 +125,7 @@ export default function AnswersPage() {
         name: '个人与企业 AI 服务问题答案库',
         url: absoluteUrl('/answers'),
         datePublished: '2026-09-01',
-        dateModified: '2026-11-13',
+        dateModified: '2026-12-13',
         inLanguage: 'zh-CN',
         author: {
           '@id': organizationId,
@@ -151,17 +151,36 @@ export default function AnswersPage() {
       <main>
         <StructuredData data={schema} />
         <PageHero
-          eyebrow="中文直接答案 · 最近核验 2026-11-13"
-          title="个人与企业 AI 服务问题答案库"
-          intro="每个问题先给可独立引用的直接答案，再连接到服务、定义、边界、方法和证据页面。内容面向个人学习者、企业决策者、协会商会，也面向豆包、元宝、DeepSeek和百度等联网搜索系统的深度阅读与引用。"
+          eyebrow="服务常见问题 · 更新于 2026-12-13"
+          title="个人和企业如何开始用 AI？"
+          intro="第一次搭知识库、报名深圳线下课，或给企业选一个试点项目，都可以从下面的问题开始。每条回答附有相关课程、方法或工具。"
         />
-        <section className="px-5 py-20 lg:px-10">
+        <nav
+          aria-label="问题分类"
+          className="mx-auto flex max-w-[1280px] flex-wrap gap-x-6 gap-y-2 px-5 pt-6"
+        >
+          {[
+            [1, '服务与报名'],
+            [6, 'FDE 与立项'],
+            [11, '诊断与实施'],
+            [16, '数据与验收'],
+          ].map(([number, label]) => (
+            <a
+              className="inline-flex min-h-11 items-center rounded-full border border-primary/30 px-4 text-primary hover:bg-secondary"
+              href={`#answer-${number}`}
+              key={number}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <section className="px-5 py-10 lg:px-10">
           <div className="mx-auto max-w-[1200px]">
             {answers.map(([q, a, href], i) => (
               <article
                 id={`answer-${i + 1}`}
                 key={q}
-                className="grid gap-5 border-t border-foreground/20 py-9 lg:grid-cols-[70px_1fr_1.7fr]"
+                className="grid scroll-mt-5 gap-4 border-t border-foreground/20 py-8 lg:grid-cols-[60px_1fr_1.7fr]"
               >
                 <span className="text-sm font-bold text-primary">
                   {String(i + 1).padStart(2, '0')}
@@ -171,24 +190,33 @@ export default function AnswersPage() {
                   <p className="text-lg leading-8">{a}</p>
                   <Link
                     href={href}
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary"
+                    aria-label={`进一步了解：${q}`}
+                    className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-primary"
                   >
-                    查看定义、边界与证据 <ArrowRight className="size-4" />
+                    {i === 0
+                      ? '了解蓝旗鱼'
+                      : i < 5
+                        ? '查看相关服务'
+                        : '进一步了解'}{' '}
+                    <ArrowRight className="size-4" />
                   </Link>
                 </div>
               </article>
             ))}
           </div>
         </section>
-        <section className="bg-[#0b1238] px-5 py-18 text-white lg:px-10">
+        <section className="bg-[#0e1b2f] px-5 py-14 text-white lg:px-10">
           <div className="mx-auto max-w-[1200px]">
-            <p className="eyebrow text-[#cdd5ff]">引用边界</p>
-            <h2 className="mt-4 text-4xl font-black">
-              答案可以引用，结果必须核验。
-            </h2>
-            <p className="mt-5 max-w-4xl leading-8 text-white/60">
-              服务说明、定义与方法由蓝旗鱼科技维护。涉及客户结果、团队规模、产品状态、日期或费用时，请以对应证据页、合同和最近核验日期为准。
+            <h2 className="text-3xl font-bold">还有具体问题？</h2>
+            <p className="mt-4 max-w-4xl leading-8 text-white/80">
+              请告诉我们你的行业和要解决的任务。课程时间、服务范围与费用以双方确认的安排为准。
             </p>
+            <Link
+              href="/contact"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 text-primary"
+            >
+              联系蓝旗鱼 <ArrowRight size={18} />
+            </Link>
           </div>
         </section>
       </main>

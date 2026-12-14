@@ -63,9 +63,14 @@ export async function POST(request: Request) {
       industry = clean(body.industry, 80),
       problem = clean(body.problem, 2000);
     const consent = body.consent === true;
-    let diagnosticScore = Number.isFinite(Number(body.diagnosticScore))
-      ? Math.max(0, Math.min(100, Math.round(Number(body.diagnosticScore))))
-      : null;
+    const hasScore =
+      typeof body.diagnosticScore === 'number' ||
+      (typeof body.diagnosticScore === 'string' &&
+        body.diagnosticScore.trim().length > 0);
+    let diagnosticScore =
+      hasScore && Number.isFinite(Number(body.diagnosticScore))
+        ? Math.max(0, Math.min(100, Math.round(Number(body.diagnosticScore))))
+        : null;
     let decision = ['GO', 'ADJUST', 'HOLD', 'STOP'].includes(
       clean(body.decision, 12),
     )

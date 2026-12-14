@@ -1,9 +1,12 @@
+import { TidalScene } from '@/components/world/tidal-scene';
 import Image from 'next/image';
 import Link from 'next/link';
+import ArticleLink from '@/components/safe-link';
 import { notFound } from 'next/navigation';
 import { WorldShell } from '@/components/world/shell';
 import { ReportList } from '@/components/world/report-list';
 import { company, founders } from '@/lib/company';
+import { shareCard } from '@/lib/share-card';
 import { absoluteUrl, organizationId } from '@/lib/knowledge-graph';
 
 export function generateStaticParams() {
@@ -18,8 +21,9 @@ export async function generateMetadata({
   const p = founders.find((item) => item.slug === person);
   if (!p) notFound();
   return {
-    title: `${p.name}｜${p.role.split(' · ')[0]}`,
+    title: `${p.name}${p.alias ? '（' + p.alias + '）' : ''}｜${p.role.split(' · ')[0]}`,
     description: p.bio,
+    openGraph: shareCard(`/founders/${person}`, p.image, p.name, 'profile'),
     alternates: { canonical: `/founders/${person}` },
   };
 }
@@ -45,7 +49,7 @@ export default async function Page({
         name: `${p.name}｜${p.role.split(' · ')[0]}`,
         url: absoluteUrl(`/founders/${person}`),
         mainEntity: { '@id': personId },
-        dateModified: '2026-11-13',
+        dateModified: isLiuXiang ? '2026-12-13' : '2026-11-13',
         inLanguage: 'zh-CN',
       },
       {
@@ -85,8 +89,11 @@ export default async function Page({
           height={p.height}
           sizes="(max-width: 700px) 90vw, 40vw"
         />
-        <article>
-          <p className="micro accent">BLUEFIN TEAM</p>
+        <article className="compact-intro">
+          <TidalScene variant="compact" kind="marlin" />
+          <Link href="/founders" className="text-link">
+            ← 创始团队
+          </Link>
           <h1>{p.name}</h1>
           <p className="intro">
             {p.alias && `${p.alias} · `}
@@ -104,6 +111,26 @@ export default async function Page({
           </Link>
         </article>
       </div>
+      {isLiuXiang && (
+        <section className="content-section">
+          <div className="section-heading">
+            <p className="micro accent">刘向（大向） · 原创与整理</p>
+            <h2>理论文章与学习手册</h2>
+          </div>
+          <ArticleLink
+            className="wide-link"
+            href="/library/daxiang-ai-production-system.html"
+          >
+            大向未来AI生产系统理论 V0.3 ↗
+          </ArticleLink>
+          <ArticleLink
+            className="wide-link"
+            href="/library/daxiang-life-guide.html"
+          >
+            孙宇晨访谈—大向人生指南 ↗
+          </ArticleLink>
+        </section>
+      )}
       {timeline.length > 0 && (
         <section className="founder-timeline content-section">
           <div className="section-heading">

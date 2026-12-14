@@ -1,4 +1,9 @@
-import activities from './activity-data.json';
+import { publicActivities } from './public-activities';
+import { reports } from './company';
+import { activityRecaps } from './public-copy';
+import { geoMeasurementUpdatedAt } from './geo-measurement';
+import { geoQuerySetUpdatedAt } from './geo-query-set';
+import { productionAcceptanceUpdatedAt } from './production-acceptance-checklist';
 
 export type SiteContentItem = {
   path: string;
@@ -6,17 +11,38 @@ export type SiteContentItem = {
   summary: string;
   updatedAt?: string;
   author?: { name: string; path: string };
+  version?: string;
+  eventDate?: string;
+  citation?: {
+    title: string;
+    publisher: string;
+    url: string;
+    datePublished: string;
+  };
   kind: '品牌' | '方法' | '方案' | '证据' | '工具' | '知识' | '研究' | '转化';
 };
-// Keep dates on older articles stable when the catalog gains a new item.
-export const defaultArticleDate = '2026-11-13';
+// The directory date is independent of each page's last substantive revision.
 export const siteContentUpdatedAt = '2026-12-13';
+
+export const serviceSummaries = {
+  personal:
+    '为 AI 初学者安装和配置 Codex 与 Obsidian，用自己的笔记练习整理、检索、AI 出图、调用 Skills 和复盘过往经历，制定下一步行动计划。',
+  training:
+    '在深圳开设 Codex 基础班和高阶实战班，带电脑练习 AI 出图、知识库搭建和业务任务。课程内容、时间与费用以当期安排为准。',
+  consulting:
+    '从工厂跟单、报价或电商售后中选一个具体问题，梳理系统、数据、流程和分工，评估试点优先级，再决定是否需要企业内训或 FDE 实施。',
+  partners:
+    '面向协会、商会、园区与企业家组织，结合会员企业的问题设计 AI 主题演讲、专题培训、圆桌交流或共创工作坊。',
+};
+
 export const siteContent: SiteContentItem[] = [
   {
     path: '/library/daxiang-ai-production-system.html',
     title: '大向未来AI生产系统理论｜V0.3',
-    summary: '刘向（大向）提出的 PAPS、CAPS、AKGS 与 A2A 授权协同框架，讨论 AI 时代个人的优势、未来公司架构和 AI 团队的组建。',
+    summary:
+      '刘向（大向）以工厂临时加单为例，讲解 PAPS、CAPS、AKGS 与 A2A 授权协同，讨论个人经验如何迁移、岗位如何交接，以及如何组建第一支 AI 团队。',
     kind: '知识',
+    version: '0.3',
     author: { name: '刘向（大向）', path: '/founders/liuxiang#person' },
     updatedAt: '2026-12-13',
   },
@@ -26,6 +52,7 @@ export const siteContent: SiteContentItem[] = [
     summary:
       '大向整理的访谈学习手册，涵盖认知、记录、AI 辅助决策与持续实践，附互动工具和行动模板。',
     kind: '知识',
+    author: { name: '刘向（大向）', path: '/founders/liuxiang#person' },
     updatedAt: '2026-10-14',
   },
   {
@@ -43,33 +70,38 @@ export const siteContent: SiteContentItem[] = [
   {
     path: '/contact',
     title: '联系我们与官方渠道',
+    updatedAt: '2026-12-13',
     summary:
-      '咨询个人知识库成长系统、深圳线下培训、工厂与电商企业AI业务梳理及协会商会AI会议合作；提供企业微信、电话、邮箱与官方内容渠道。',
+      '通过微信、电话或邮箱咨询个人知识库、深圳线下 AI 实战培训、企业 AI 业务梳理及协会商会会议合作，查看官方账号与深圳办公地址。',
     kind: '品牌',
   },
-  {
-    path: '/news/agic-2026',
-    title: 'AGIC 2026：企业知识治理与AI场景落地',
-    summary:
-      '依据深圳市人工智能产业协会2026年8月27日报道，整理刘向的主题分享记录。',
-    kind: '证据',
-  },
-  {
-    path: '/news/kaiping-2026',
-    title: '青企大课堂：AI商业化与企业FDE升级',
-    summary:
-      '2026年9月5日蓝旗鱼科技协办开平青企课程，刘向与郭斌授课，附主办方原文来源。',
-    kind: '证据',
-  },
+  ...reports.map(
+    (report): SiteContentItem => ({
+      path: `/news/${report.slug}`,
+      title: report.title,
+      summary: report.summary,
+      kind: '证据',
+      eventDate: report.date,
+      updatedAt: '2026-11-13',
+      citation: {
+        title: report.sourceTitle,
+        publisher: report.source,
+        url: report.url,
+        datePublished: report.published,
+      },
+    }),
+  ),
   {
     path: '/founders',
     title: '创始团队',
-    summary: '创始团队的公开介绍与实践记录。',
+    updatedAt: '2026-12-13',
+    summary: '刘向、郭斌、邹英鹏的团队分工、产业经历及公开活动记录。',
     kind: '品牌',
   },
   {
     path: '/founders/liuxiang',
-    title: '刘向',
+    title: '刘向（大向）｜蓝旗鱼科技创始人兼 CEO',
+    updatedAt: '2026-12-13',
     summary:
       '蓝旗鱼科技创始人兼CEO刘向的产业经历、AI实践方向、官方账号与可回查报道。',
     kind: '品牌',
@@ -77,96 +109,110 @@ export const siteContent: SiteContentItem[] = [
   {
     path: '/founders/guobin',
     title: '郭斌',
-    summary: '郭斌的公开介绍与实践记录。',
+    updatedAt: '2026-11-13',
+    summary:
+      '蓝旗鱼科技技术总监郭斌（Arthur）负责企业 AI 系统设计、技术培训与 FDE 实施。',
     kind: '品牌',
   },
   {
     path: '/founders/zouyingpeng',
     title: '邹英鹏',
+    updatedAt: '2026-11-13',
     summary:
       '蓝旗鱼科技联合创始人，拥有12年实体企业经营与商务实战经验，专注企业合作、企业AI应用与FDE实践。',
     kind: '品牌',
   },
   {
     path: '/events',
-    title: '往期活动',
-    summary: '往期活动的公开介绍与实践记录。',
+    title: '线下 AI 培训、沙龙与协会活动报道',
+    updatedAt: '2026-12-13',
+    summary:
+      '查看蓝旗鱼科技的线下课程、AI 沙龙与会议现场照片，按期次阅读活动回顾。',
     kind: '品牌',
   },
-  ...activities.map(
+  ...publicActivities.map(
     (a): SiteContentItem => ({
       path: `/events/${a.id}`,
-      title: a.title + '回顾',
-      summary: a.summary,
+      title: activityRecaps[a.id]?.title ?? a.title + '回顾',
+      summary: activityRecaps[a.id]?.summary ?? a.summary,
       kind: '品牌',
+      eventDate: a.date_label,
       updatedAt: a.updated_at,
     }),
   ),
 
   {
     path: '/',
-    title: '蓝旗鱼科技｜个人AI成长、线下培训与企业AI咨询',
+    title: '蓝旗鱼科技｜深圳 AI 培训、个人知识库与企业 AI 咨询',
     summary:
-      '提供Codex+Obsidian个人知识库成长系统、深圳线下AI实战培训、工厂与电商企业AI业务梳理咨询，以及协会商会AI会议合作。',
+      '深圳市蓝旗鱼科技有限公司提供 Codex + Obsidian 个人知识库成长系统、深圳线下 AI 实战培训、工厂与电商企业 AI 业务梳理咨询，以及协会商会 AI 会议合作。',
+    updatedAt: '2026-12-13',
     kind: '品牌',
   },
   {
     path: '/fde',
     title: '什么是 FDE',
+    updatedAt: '2026-09-01',
     summary: '解释 Forward Deployed Engineering 的定义、适用边界与交付方法。',
     kind: '方法',
   },
   {
     path: '/about',
     title: '关于蓝旗鱼科技',
-    summary: '蓝旗鱼的法定主体、四项主营业务、服务对象、实施方式与公开边界。',
+    updatedAt: '2026-12-13',
+    summary:
+      '深圳市蓝旗鱼科技有限公司成立于 2025 年 8 月，面向个人、企业与协会商会提供 AI 实战服务，主要服务粤港澳大湾区和北京。',
     kind: '品牌',
   },
   {
     path: '/brand',
     title: '蓝旗鱼 AI 品牌与媒体资料',
+    updatedAt: '2026-11-13',
     summary:
       '蓝旗鱼科技与创始人刘向的标准介绍、正式名称、品牌口号、Logo、公开事实与引用边界。',
     kind: '品牌',
   },
   {
     path: '/answers',
-    title: '企业 AI 落地问题答案库',
+    title: '个人与企业 AI 服务问题答案库',
     summary:
-      '面向中文搜索与大模型引用的企业 AI、FDE、MVD、诊断、部署与证据直接答案。',
+      '个人知识库如何搭建、深圳 AI 实战课适合谁、工厂和电商如何选择试点，以及协会商会怎样洽谈活动合作。',
+    updatedAt: '2026-12-13',
     kind: '知识',
   },
   {
     path: '/editorial-policy',
     title: '内容、证据与纠错政策',
+    updatedAt: '2026-09-01',
     summary: '作者责任、事实核验、证据分级、AI 辅助、更新、授权与纠错规则。',
     kind: '品牌',
   },
   {
     path: '/privacy',
     title: '隐私与数据处理政策',
+    updatedAt: '2026-09-25',
     summary: '申请数据、首次来源、处理目的、保存、访问范围与权利请求规则。',
     kind: '品牌',
   },
   {
     path: '/services/personal-knowledge',
-    title: 'Codex+Obsidian个人知识库成长系统',
-    summary:
-      '面向AI初学者的安装配置、个人知识库结构、常用Skills、AI出图、经历梳理、目标与未来行动规划服务；不提供人生预测。',
+    title: 'Codex + Obsidian 个人知识库成长系统',
+    updatedAt: '2026-12-13',
+    summary: serviceSummaries.personal,
     kind: '方案',
   },
   {
     path: '/training',
-    title: '深圳线下AI实战培训',
-    summary:
-      '面向AI初学者、企业管理者与业务骨干，围绕Codex、个人知识库、AI出图、常用Skills和业务场景开展现场实操。',
+    title: '深圳线下 AI 实战培训｜Codex 基础班与高阶班',
+    updatedAt: '2026-12-13',
+    summary: serviceSummaries.training,
     kind: '方法',
   },
   {
     path: '/partners',
-    title: '协会商会AI会议合作',
-    summary:
-      '面向协会、商会与园区沟通AI主题演讲、专题培训、圆桌交流、共创工作坊和企业走访。',
+    title: '协会商会 AI 会议合作｜演讲、培训与工作坊',
+    updatedAt: '2026-12-13',
+    summary: serviceSummaries.partners,
     kind: '品牌',
   },
   {
@@ -251,8 +297,9 @@ export const siteContent: SiteContentItem[] = [
   },
   {
     path: '/diagnostic',
-    title: 'FDE 适配度评估',
-    summary: '用 12 项条件生成 GO、ADJUST 或 HOLD 初步报告。',
+    title: '企业 AI 项目自测与 FDE 适配度评估',
+    updatedAt: '2026-12-13',
+    summary: '用 12 项条件检查问题价值、数据条件、组织条件和部署采用，生成试点建议与待核验清单。',
     kind: '工具',
   },
   {
@@ -263,9 +310,9 @@ export const siteContent: SiteContentItem[] = [
   },
   {
     path: '/services',
-    title: '蓝旗鱼科技四项主营业务',
-    summary:
-      'Codex+Obsidian个人知识库成长系统、深圳线下AI实战培训、工厂与电商企业AI业务梳理咨询、协会商会AI会议合作；企业内训和FDE作为企业咨询的后续实施方式。',
+    title: '服务总览与工厂、电商企业 AI 咨询',
+    updatedAt: '2026-12-13',
+    summary: '查看蓝旗鱼科技四项服务。' + serviceSummaries.consulting,
     kind: '方案',
   },
   {
@@ -283,7 +330,9 @@ export const siteContent: SiteContentItem[] = [
   {
     path: '/apply',
     title: '申请企业 AI 业务诊断',
-    summary: '提交结构化真实问题，进入项目资格判断。',
+    updatedAt: '2026-12-13',
+    summary:
+      '说明一个工厂或电商业务问题、目前的影响、负责人和联系方式，便于蓝旗鱼团队判断下一步如何沟通。',
     kind: '转化',
   },
   {
@@ -319,14 +368,17 @@ export const siteContent: SiteContentItem[] = [
   {
     path: '/tools/production-acceptance-checklist',
     title: '企业 AI 生产验收清单',
+    updatedAt: productionAcceptanceUpdatedAt,
     summary:
       '按业务结果、真实任务、运行、数据安全、人工边界、采用与交接检查生产就绪度。',
     kind: '工具',
   },
   {
     path: '/knowledge',
-    title: 'FDE 知识库',
-    summary: '企业 AI 落地定义、决策、方法、比较与风险的直接答案。',
+    title: 'AI 实战知识库',
+    summary:
+      '蓝旗鱼科技整理刘向（大向）的 AI 生产系统理论、Codex 与 Obsidian 个人知识库、深圳线下培训、工厂与电商 AI 咨询、协会商会合作，以及 FDE 项目方法与工具。',
+    updatedAt: '2026-12-13',
     kind: '知识',
   },
   {
@@ -473,12 +525,14 @@ export const siteContent: SiteContentItem[] = [
   {
     path: '/research/fde-query-benchmark',
     title: '中文企业 AI / FDE 基准查询集',
+    updatedAt: geoQuerySetUpdatedAt,
     summary: '120 个公开问题与可重复的 GEO 测量方法。',
     kind: '研究',
   },
   {
     path: '/research/geo-measurement-protocol',
     title: 'GEO 月度测量协议与空白模板',
+    updatedAt: geoMeasurementUpdatedAt,
     summary: '9 个平台、1080 行记录和公开指标定义。',
     kind: '研究',
   },

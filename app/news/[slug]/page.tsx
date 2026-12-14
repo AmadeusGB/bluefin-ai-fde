@@ -1,8 +1,10 @@
+import { TidalScene } from '@/components/world/tidal-scene';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { WorldShell } from '@/components/world/shell';
 import { reports } from '@/lib/company';
+import { shareCard } from '@/lib/share-card';
 import { absoluteUrl, organizationId } from '@/lib/knowledge-graph';
 
 export function generateStaticParams() {
@@ -18,6 +20,14 @@ export async function generateMetadata({
   if (!report) notFound();
   return {
     title: report.title,
+    openGraph: shareCard(
+      `/news/${slug}`,
+      slug === 'agic-2026'
+        ? '/events/2026/agic-0827.webp'
+        : '/events/2026/kaiping-0905.webp',
+      report.title,
+      'article',
+    ),
     description: report.summary,
     alternates: { canonical: `/news/${slug}` },
   };
@@ -39,7 +49,6 @@ export default async function Page({
     url: absoluteUrl(`/news/${slug}`),
     author: { '@id': organizationId },
     publisher: { '@id': organizationId },
-    datePublished: r.published,
     dateModified: '2026-11-13',
     inLanguage: 'zh-CN',
     citation: {
@@ -56,7 +65,8 @@ export default async function Page({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <div className="page-heading">
+      <div className="page-heading ocean-intro">
+        <TidalScene />
         <p className="micro accent">公开报道 · {r.city}</p>
         <h1>{r.title}</h1>
         <p className="intro">{r.summary}</p>

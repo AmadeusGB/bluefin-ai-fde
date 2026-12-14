@@ -1,162 +1,183 @@
+import { TidalScene } from '@/components/world/tidal-scene';
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import {
+  ArrowUpRight,
+  BookOpen,
+  Factory,
+  GraduationCap,
+  Mic2,
+  Plus,
+} from 'lucide-react';
+import {
+  ServiceContact,
+  ServiceIntro,
+  ServiceSteps,
+} from '@/components/service-detail';
 import { WorldShell } from '@/components/world/shell';
-import { ArrowUpRight, ArrowRight } from 'lucide-react';
-import { companyDescription, serviceQuestions } from '@/lib/public-copy';
+import { shareCard } from '@/lib/share-card';
+import { serviceQuestions } from '@/lib/public-copy';
 
-export const metadata = {
-  title: '蓝旗鱼主营业务｜个人知识库、深圳AI培训与企业咨询',
-  description: companyDescription,
+export const metadata: Metadata = {
+  title: '服务总览与工厂、电商企业 AI 咨询',
+  description:
+    '蓝旗鱼科技提供 Codex + Obsidian 个人知识库搭建、深圳线下 AI 实战培训、工厂与电商企业 AI 业务梳理咨询、协会商会 AI 会议合作。了解如何选择服务、准备资料和评估试点。',
   alternates: { canonical: '/services' },
+  openGraph: shareCard(
+    '/services',
+    '/world/enterprise-factory-ecommerce-v1.webp',
+    '工厂生产与电商仓储场景示意',
+  ),
 };
 
 const services = [
   {
-    label: 'PERSONAL AI SYSTEM',
-    title: 'Codex + Obsidian 个人知识库成长系统',
-    description:
-      '面向刚接触AI、希望系统整理经历与知识的人，完成工具安装、知识库结构、常用Skills与上手训练。',
-    points: [
-      'Codex与Obsidian安装、基础配置和备份说明',
-      'AI入门、个人资料整理与知识调用练习',
-      'AI出图、常用Skills与个人工作流上手',
-      '梳理过往经历，形成未来目标与行动清单',
-    ],
+    icon: BookOpen,
+    title: '个人知识库',
+    detail: '装好 Codex 和 Obsidian，学会用自己的笔记做复盘。',
     href: '/services/personal-knowledge',
-    action: '了解个人成长系统',
   },
   {
-    label: 'SHENZHEN AI TRAINING',
-    title: '深圳线下AI实战培训',
-    description:
-      '以小班现场实操为主，从工具入门到真实工作练习，让学员在课堂上完成可继续使用的成果。',
-    points: [
-      'Codex与AI工具基础操作',
-      'AI出图、内容生产与Skills调用',
-      '个人知识库、工作流与智能体体验',
-      '基础班、高阶班及企业专题培训',
-    ],
+    icon: GraduationCap,
+    title: '深圳线下培训',
+    detail: '从 AI 出图到工作流程，带着一件任务来课堂实操。',
     href: '/training',
-    action: '查看深圳培训内容',
   },
   {
-    label: 'BUSINESS CONSULTING',
-    title: '工厂与电商AI业务梳理咨询',
-    description:
-      '针对工厂与电商团队，先看现有系统、人员、数据与流程，再判断哪些问题值得进入AI试点。',
-    points: [
-      '盘点现有软件、表格、岗位与数据流',
-      '梳理重复任务、异常节点与责任边界',
-      '评估AI机会、优先级与最小试点范围',
-      '需要实施时再进入FDE方案与交付',
-    ],
-    href: '/solutions',
-    action: '了解企业咨询路径',
-    id: 'enterprise-consulting',
+    icon: Factory,
+    title: '企业 AI 咨询',
+    detail: '梳理工厂或电商业务，找出最值得先试的一个环节。',
+    href: '#enterprise-consulting',
   },
   {
-    label: 'ASSOCIATION EVENTS',
-    title: '协会商会AI会议合作',
-    description:
-      '面向协会、商会、园区与企业家组织，围绕AI认知、商业应用与现场实操设计合作内容。',
-    points: [
-      'AI趋势与企业应用主题演讲',
-      '企业AI与Codex专题培训',
-      '圆桌对谈、企业走访与案例拆解',
-      '结合行业问题的共创工作坊',
-    ],
+    icon: Mic2,
+    title: '商协会会议合作',
+    detail: '围绕会员企业的问题，一起定主题、选形式、排议程。',
     href: '/partners',
-    action: '洽谈会议合作',
   },
 ];
+
+const examples = [
+  {
+    label: '工厂 · 交期管理',
+    title: '一张订单晚了，卡在哪一步？',
+    body: '把订单承诺日期、到料记录和生产进度对在一起。AI 标出时间冲突和缺失的记录，跟单员再和车间核实，决定是否调整交期。',
+    metric: '核对一单要多久，还有多少次漏报？',
+    href: '/solutions/manufacturing-supply-chain',
+    action: '查看制造与供应链方案',
+  },
+  {
+    label: '电商 · 退货分析',
+    title: '同一款商品，为什么反复退货？',
+    body: '把售后留言和订单、商品规格关联起来。AI 按尺码、描述偏差、物流破损等原因归类，运营人员抽查原文，再决定改详情页还是查库存。',
+    metric: '归类是否准确，复核要花多少时间？',
+    href: '/solutions/cross-border-ecommerce',
+    action: '查看跨境电商方案',
+  },
+];
+
+const steps = [
+  [
+    '一起走一遍现有流程',
+    '请经手人用一笔脱敏订单演示，标出查资料、重复录入和等待确认的环节。',
+  ],
+  [
+    '决定先改哪一步',
+    '对照发生频率、耗时和出错代价，判断调整流程、做岗位内训或用现成工具能否解决。',
+  ],
+  [
+    '确定如何验证',
+    '需要定制开发时，再讨论 FDE 现场实施。用同一批样本比较试点前后的耗时和差错，先约定由谁复核、什么情况下停止。',
+  ],
+] as const;
 
 export default function Page() {
   return (
     <WorldShell>
-      <div className="page-heading">
-        <p className="micro accent">BLUEFIN SERVICES</p>
-        <h1>
-          从个人成长，
-          <br />
-          到企业现场。
-        </h1>
-        <p className="intro">{companyDescription}</p>
-      </div>
-
-      <div className="service-editorial service-editorial-four">
-        {services.map((service) => (
-          <article key={service.title} id={service.id}>
-            <span className="micro accent">{service.label}</span>
-            <h2>{service.title}</h2>
-            <p>{service.description}</p>
-            <ul>
-              {service.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-            <Link className="primary-button" href={service.href}>
-              {service.action} <ArrowUpRight size={18} />
+      <div className="service-detail">
+        <header className="offer-overview ocean-intro">
+          <TidalScene kind="loop" />
+          <p className="offer-kicker">蓝旗鱼科技 · 服务总览</p>
+          <h1 className="offer-title">你想用 AI 解决什么问题？</h1>
+        </header>
+        <nav className="offer-directory" aria-label="四项服务">
+          {services.map(({ icon: Icon, title, detail, href }) => (
+            <Link key={href} href={href}>
+              <Icon aria-hidden size={26} />
+              <ArrowUpRight aria-hidden size={21} />
+              <strong>{title}</strong>
+              <span>{detail}</span>
             </Link>
-          </article>
-        ))}
-      </div>
-
-      <section className="public-reading">
-        <p className="micro accent">HOW TO START</p>
-        <h2>先确认你要解决的是哪一类问题。</h2>
-        <ol>
-          <li>
-            <strong>个人刚开始接触AI。</strong>
-            先完成工具安装、个人知识库与基础使用训练。
-          </li>
-          <li>
-            <strong>希望现场学会并做出作品。</strong>
-            选择深圳线下实战培训，按当期课程安排报名。
-          </li>
-          <li>
-            <strong>工厂或电商有具体业务问题。</strong>
-            先做系统、流程、岗位与数据梳理，再确定试点范围。
-          </li>
-          <li>
-            <strong>协会商会希望组织AI活动。</strong>
-            明确参会人群、行业背景与会议目标后共同设计内容。
-          </li>
-        </ol>
-        <div className="auth-links">
-          <Link href="/events">查看往期课程与活动 →</Link>
-          <Link href="/solutions/manufacturing-supply-chain">
-            查看工厂咨询方向 →
+          ))}
+        </nav>
+        <ServiceIntro
+          id="enterprise-consulting"
+          label="企业 AI 业务梳理咨询"
+          title={
+            <>
+              工厂和电商，
+              <br />
+              从哪一步用 AI？
+            </>
+          }
+          description="蓝旗鱼科技与业务负责人一起梳理订单、生产、客服和售后的日常工作，找到反复耗时或容易出错的环节，判断哪些适合用 AI，哪些需要先改流程。"
+          image="/world/enterprise-factory-ecommerce-v1.webp"
+          alt="工厂生产线与电商仓库拣货打包场景示意"
+          action={{ title: '提交企业咨询需求', href: '/apply' }}
+          secondary={{ title: '做 12 项自测', href: '/diagnostic' }}
+        />
+        <section className="offer-pair" aria-label="工厂和电商咨询场景示例">
+          {examples.map((item) => (
+            <article key={item.href}>
+              <p className="offer-kicker">{item.label}示例</p>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+              <p className="offer-metric">
+                <strong>试点时看什么</strong>
+                {item.metric}
+              </p>
+              <Link href={item.href} className="offer-link">
+                {item.action}
+                <ArrowUpRight aria-hidden size={18} />
+              </Link>
+            </article>
+          ))}
+        </section>
+        <ServiceSteps label="咨询流程" title="先把一笔业务讲清楚" steps={steps}>
+          <Link className="offer-link" href="/solutions">
+            浏览更多行业方案
+            <ArrowUpRight aria-hidden size={18} />
           </Link>
-          <Link href="/solutions/cross-border-ecommerce">
-            查看电商咨询方向 →
+          <Link className="offer-link" href="/fde">
+            了解 FDE 现场实施
+            <ArrowUpRight aria-hidden size={18} />
           </Link>
-          <Link href="/contact">添加企业微信咨询 →</Link>
-        </div>
-      </section>
-
-      <section className="faq-block">
-        <h2>开始之前，常问的问题</h2>
-        {serviceQuestions.map(([q, a]) => (
-          <details key={q}>
-            <summary>{q}</summary>
-            <p>{a}</p>
-          </details>
-        ))}
-      </section>
-
-      <div className="diagnostic-callout">
-        <div>
-          <h2>不确定从哪项开始？</h2>
-          <p>
-            带上你的基础情况、目前最想解决的一件事，以及已有工具或资料，我们先判断更适合个人系统、培训还是企业咨询。
-          </p>
-        </div>
-        <Link href="/contact" className="primary-button">
-          联系蓝旗鱼 <ArrowRight size={18} />
-        </Link>
+        </ServiceSteps>
+        <section className="offer-section offer-split">
+          <div>
+            <p className="offer-kicker">常见问题</p>
+            <h2 className="offer-subtitle">咨询前，你可能想知道</h2>
+            <Link className="offer-link" href="/events">
+              往期课程与活动
+              <ArrowUpRight aria-hidden size={18} />
+            </Link>
+          </div>
+          <div className="offer-questions">
+            {serviceQuestions.map(([q, a]) => (
+              <details key={q}>
+                <summary>
+                  {q}
+                  <Plus aria-hidden size={21} />
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+        <ServiceContact title="先聊一件最费时间的事">
+          告诉我们你在哪个行业、谁每天做这件事，以及现在怎么做。初次沟通只需描述流程，请保留好客户信息和原始业务数据。
+        </ServiceContact>
       </div>
-      <Link href="/apply" className="text-link">
-        企业可直接提交业务梳理需求 <ArrowUpRight size={17} />
-      </Link>
     </WorldShell>
   );
 }

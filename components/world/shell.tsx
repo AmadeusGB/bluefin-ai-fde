@@ -1,99 +1,88 @@
+import { CardDepth } from './card-depth';
 import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowUpRight, Menu, ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { company } from '@/lib/company';
-export function WorldHeader({ immersive = false }: { immersive?: boolean }) {
-  const links = [
-    ['服务总览', '/services'],
-    ['个人知识库', '/services/personal-knowledge'],
-    ['深圳培训', '/training'],
-    ['企业咨询', '/services#enterprise-consulting'],
-    ['会议合作', '/partners'],
-  ];
-  return (
-    <header className="world-header site-navigation">
-      <Link
-        href="/"
-        className={immersive ? 'cosmic-brand' : 'brand-logo'}
-        aria-label="蓝旗鱼科技，返回首页"
-      >
-        {immersive ? (
-          <Image
-            className="official-brand-lockup"
-            src="/brand/bluefin-logo-lockup.png"
-            alt="蓝旗鱼AI · 探索 · 实践 · 共创"
-            width={1800}
-            height={524}
-            priority
-          />
-        ) : (
-          <Image
-            src="/brand/bluefin-logo-lockup.png"
-            alt="蓝旗鱼AI · 探索 · 实践 · 共创"
-            width={1800}
-            height={524}
-            priority
-          />
-        )}
-      </Link>
-      <nav className="desktop-nav">
-        {links.map(([title, url]) => (
-          <Link key={url} href={url}>
-            {title}
-          </Link>
-        ))}
-      </nav>
-      <div className="header-account-actions">
-        <Link className="header-login" href="/contact">
-          预约咨询 <ArrowUpRight size={15} />
-        </Link>
-      </div>
-      <details className="mobile-nav">
-        <summary aria-label="打开导航">
-          <Menu size={21} />
-        </summary>
-        <nav>
-          {links.map(([title, url]) => (
-            <Link key={url} href={url}>
-              {title}
-            </Link>
-          ))}
-          <Link href="/">首页</Link>
-          <Link href="/events">活动与报道</Link>
-          <Link href="/founders">创始团队</Link>
-          <Link href="/knowledge">知识库</Link>
-          <Link href="/answers">常见问题</Link>
-          <Link href="/about">关于蓝旗鱼</Link>
-          <Link href="/contact">联系我们</Link>
-        </nav>
-      </details>
-    </header>
-  );
-}
+import { Navigation as WorldHeader } from './navigation';
+
+export { WorldHeader };
+
+const groups = [
+  [
+    '服务',
+    [
+      ['个人知识库', '/services/personal-knowledge'],
+      ['深圳 AI 培训', '/training'],
+      ['工厂与电商咨询', '/services#enterprise-consulting'],
+      ['协会商会合作', '/partners'],
+    ],
+  ],
+  [
+    '学习与实践',
+    [
+      ['AI 实战知识库', '/knowledge'],
+      ['实用工具', '/tools'],
+      ['项目摘要', '/evidence/cases'],
+      ['常见问题', '/answers'],
+    ],
+  ],
+  [
+    '蓝旗鱼科技',
+    [
+      ['关于我们', '/about'],
+      ['创始团队', '/founders'],
+      ['活动与报道', '/events'],
+      ['品牌资料', '/brand'],
+    ],
+  ],
+] as const;
+
 export function WorldFooter() {
   return (
-    <footer className="world-footer">
-      <span>© 2026 深圳市蓝旗鱼科技有限公司</span>
-      <div className="footer-contact">
-        <span>
-          深圳办公 · 服务大湾区及北京｜个人成长 · 线下培训 · 企业咨询 · 会议合作
-        </span>
-        <a href={`tel:${company.phone}`}>{company.phone}</a>
+    <footer className="bf-footer">
+      <CardDepth />
+      <div className="current-floor" aria-hidden="true">
+        <svg viewBox="0 0 1240 95" preserveAspectRatio="none" fill="none">
+          {Array.from({ length: 20 }, (_, i) => (
+            <path
+              key={i}
+              d={`M-10 ${29 + i * 1.5} C220 ${130 - i * 4.4} 430 ${-70 + 5.3 * i} 690 ${44 + i * 1.4} S1090 ${4 + i * 4.4} 1250 ${45 - i * 0.95}`}
+            />
+          ))}
+        </svg>
       </div>
-      <nav>
-        <Link href="/contact">联系我们</Link>
-        <Link href="/events">往期活动</Link>
-        <Link href="/evidence/cases">项目摘要</Link>
+      <div className="bf-footer-body">
+        <div className="bf-footer-contact">
+          <Link href="/contact">
+            联系蓝旗鱼 <ArrowUpRight size={20} aria-hidden />
+          </Link>
+          <a href={`tel:${company.phone}`}>{company.phone}</a>
+          <a href={`mailto:${company.email}`}>{company.email}</a>
+          <address>{company.address.display}</address>
+        </div>
+        {groups.map(([name, items]) => (
+          <nav aria-label={name} key={name}>
+            <strong>{name}</strong>
+            {items.map(([title, url]) => (
+              <Link key={url} href={url}>
+                {title}
+              </Link>
+            ))}
+          </nav>
+        ))}
+      </div>
+      <div className="bf-legal">
+        <span>© 2026 {company.legalName}</span>
         <Link href="/privacy">隐私说明</Link>
         <Link href="/editorial-policy">内容政策</Link>
-      </nav>
+      </div>
     </footer>
   );
 }
+
 export function WorldBackLink() {
   return (
-    <Link className="back-link" href="/">
-      <ArrowLeft size={20} /> 返回蓝旗鱼首页
+    <Link className="bf-back" href="/">
+      <ArrowLeft size={19} aria-hidden /> 返回蓝旗鱼首页
     </Link>
   );
 }
@@ -109,9 +98,9 @@ export function WorldShell({
 }) {
   return (
     <div
-      className={`world-page${variant === 'soft' ? ' soft-world cosmic-shell' : variant === 'members' ? ' cosmic-members cosmic-shell' : ''}`}
+      className={`world-page${variant === 'soft' ? ' bf-home' : variant === 'members' ? ' cosmic-members cosmic-shell' : ''}`}
     >
-      <WorldHeader immersive={variant !== 'default'} />
+      <WorldHeader />
       <main id="main-content" className="world-main">
         {back && <WorldBackLink />}
         {children}

@@ -1,4 +1,4 @@
-import { siteUrl } from '@/lib/knowledge-graph';
+import { absoluteUrl, organizationId } from '@/lib/knowledge-graph';
 import { company } from '@/lib/company';
 
 type Breadcrumb = { name: string; path: string };
@@ -10,7 +10,7 @@ export function breadcrumbList(items: Breadcrumb[]) {
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: `${siteUrl}${item.path}`,
+      item: absoluteUrl(item.path),
     })),
   };
 }
@@ -19,7 +19,9 @@ export function StructuredData({ data }: { data: Record<string, unknown> }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, '\\u003c'),
+      }}
     />
   );
 }
@@ -40,12 +42,12 @@ export function ServiceStructuredData({
     '@graph': [
       {
         '@type': 'Service',
-        '@id': `${siteUrl}${path}#service`,
+        '@id': absoluteUrl(`${path}#service`),
         name: title,
         description,
-        url: `${siteUrl}${path}`,
-        serviceType: '企业 AI 落地 / Forward Deployed Engineering',
-        provider: { '@id': `${siteUrl}/#organization` },
+        url: absoluteUrl(path),
+        serviceType: title,
+        provider: { '@id': organizationId },
         areaServed: company.regions.map((name) => ({ '@type': 'Place', name })),
         audience: {
           '@type': 'BusinessAudience',

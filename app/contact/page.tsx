@@ -1,9 +1,12 @@
+import { TidalScene } from '@/components/world/tidal-scene';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Mail, Phone } from 'lucide-react';
 import { WorldShell } from '@/components/world/shell';
 import { QrCard } from '@/components/world/qr-card';
+import { ContactGuide } from '@/components/world/contact-guide';
 import { company } from '@/lib/company';
+import './contact.css';
 
 export const metadata = {
   title: '联系我们与官方渠道',
@@ -15,49 +18,31 @@ export const metadata = {
 export default function Page() {
   return (
     <WorldShell>
-      <div className="page-heading">
-        <p className="micro accent">LET’S TALK</p>
-        <h1>
-          从一个真实问题，
-          <br />
-          开始聊聊。
-        </h1>
-        <p className="intro">
-          个人知识库、深圳线下培训、企业AI咨询，或一场协会商会AI活动。
-        </p>
-      </div>
-      <section className="contact-band" aria-label="联系方式">
-        <div>
+      <section className="consult-intro" aria-label="联系方式">
+        <div className="compact-intro">
+          <TidalScene variant="compact" kind="marlin" />
           <p className="micro accent">深圳办公 · 服务大湾区及北京</p>
-          <h2>四类AI需求，一个直接入口</h2>
-          <p>
-            主要服务粤港澳大湾区及北京。告诉我们你目前的基础、所在城市和希望解决的问题，我们会按对应方向沟通。
-          </p>
+          <h1>联系蓝旗鱼</h1>
+          <p>可以直接联系刘向，或选一个咨询方向，复制对应的微信消息模板。</p>
+          <div className="contact-links">
+            <a href={`tel:${company.phone}`}>
+              <Phone size={20} />
+              {company.phone}
+            </a>
+            <a href={`mailto:${company.email}`}>
+              <Mail size={20} />
+              {company.email}
+            </a>
+            <Link href="/apply">
+              填写企业 AI 诊断申请 <ArrowUpRight size={18} />
+            </Link>
+          </div>
+          <address>{company.address.display}</address>
         </div>
-        <div className="contact-links">
-          <a href={`tel:${company.phone}`}>
-            <Phone size={20} />
-            {company.phone}
-          </a>
-          <a href={`mailto:${company.email}`}>
-            <Mail size={20} />
-            {company.email}
-          </a>
-          <Link href="/apply">
-            填写企业AI需求 <ArrowUpRight size={18} />
-          </Link>
-        </div>
+        <ContactGuide />
       </section>
+      <h2 className="consult-channels">企业微信与官方账号</h2>
       <section className="channel-grid" aria-label="微信联系与使用入口">
-        <QrCard
-          title="添加刘向个人微信"
-          label="个人微信 · 刘向"
-          description="适合直接沟通个人知识库、深圳线下培训、企业AI咨询与会议合作。"
-          image="/official/wechat-liuxiang-personal-20261113.jpg"
-          width={888}
-          height={1131}
-          featured
-        />
         <QrCard
           title="添加刘向企业微信"
           label="企业微信 · 业务咨询"
@@ -94,8 +79,11 @@ export default function Page() {
       </section>
       <section className="channel-editorial" aria-label="公众号与抖音">
         <div>
-          <h2>在实践中，保持交流。</h2>
-          <p>公众号关注企业AI应用；个人内容渠道记录学习、经营与现场实践。</p>
+          <h2>阅读公众号，关注大向</h2>
+          <p>
+            公众号分享企业 AI
+            应用方法，视频号和抖音记录刘向在工厂、电商和课堂上的实践。
+          </p>
         </div>
         <div className="channel-links">
           <a
